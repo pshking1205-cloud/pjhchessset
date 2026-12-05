@@ -1873,7 +1873,7 @@ const CONFIG_DRAFT_DELAY=500; // 증강 차례가 된 뒤 선택 창이 뜨기�
 let drSeen=null,drReady=false,drT=0;
 const CONFIG={
  aiDepth:{"쉬움":1,"보통":2,"어려움":3}, aiDelay:900,
- val:{P:100,N:320,B:330,R:500,Q:900,K:0},
+ val:{P:100,N:320,B:330,R:500,Q:900,K:0,K2:300,T:300,L:150,M:0},
  deck:"000111111111222SSFRR".split(""),
  cardMeta:{"0":["0","이동 없음","#7f8c8d"],"1":["1","1번 이동","#2e86de"],"2":["2","2번 이동","#27ae60"],S:["⏭","상대 턴 건너뛰기","#e67e22"],F:["🔄","판 회전 · 진영 교체","#8e44ad"],R:["✚2","죽은 말 2개 부활","#c0392b"]},
  themes:[
@@ -1898,8 +1898,12 @@ PB='<path d="M10 39h25v-3q-12.5-4-25 0z"/>',PS={P:'<circle cx="22.5" cy="14" r="
  N:'<path d="M31 36v-14c0-9-5-14-11-14l-2-3-2 4c-4 3-7 9-7 13l2 2c3-1 5-2 7-3-2 5-5 8-4 15z"/><circle cx="16" cy="13" r="1.2" fill="#D" stroke="none"/>'+PB,
  Q:'<path d="M10 14l3 15h19l3-15-5 8-1-11-3.5 10-3-12-3 12-3.5-10-1 11z"/><circle cx="10" cy="13" r="2"/><circle cx="16" cy="10" r="2"/><circle cx="22.5" cy="8" r="2"/><circle cx="29" cy="10" r="2"/><circle cx="35" cy="13" r="2"/><path d="M13 29h19v4h-19z"/>'+PB,
  A:'<path d="M19 18.6C16 16 13.6 12.8 12.6 9L10.6 13.4L12.2 14.8L5.6 19.6L11 17.4L4.4 26.6L11.6 21.4L8.3 30.4L13.2 24L12.8 30L16.2 25.8L18.6 22Z"/><path d="M26 18.6C29 16 31.4 12.8 32.4 9L34.4 13.4L32.8 14.8L39.4 19.6L34 17.4L40.6 26.6L33.4 21.4L36.7 30.4L31.8 24L32.2 30L28.8 25.8L26.4 22Z"/><path d="M18 35.4H27L27.6 37H17.4Z"/><path d="M16.6 37.8H28.4L30.4 40.6H14.6Z"/><path d="M19.6 18.7C20.6 18.1 24.4 18.1 25.4 18.7L26.4 23.9L24.7 25.3L27.2 34.6C25 35.1 20 35.1 17.8 34.6L20.3 25.3L18.6 23.9Z"/><path d="M22.5 20.4V34.4M18.9 23.7L22.5 19.9L26.1 23.7" stroke="#D" fill="none" stroke-width=".9"/><path d="M22.5 11.8L26 16.7L22.5 19.3L19 16.7Z"/><path d="M20.6 16.4L22.5 13.8L24.4 16.4" stroke="#D" fill="none" stroke-width=".8"/><path d="M21 11.6C17.6 11.5 15.2 10.8 15.2 9.9C15.2 9 17.6 8.3 21 8.2M24 8.2C27.4 8.3 29.8 9 29.8 9.9C29.8 10.8 27.4 11.5 24 11.6" fill="none" stroke="#e8b13a" stroke-width="1.3" stroke-linecap="round"/><path d="M22.5 1.8L23.3 6.2L26.6 7L23.3 7.8L22.5 11.2L21.7 7.8L18.4 7L21.7 6.2Z" fill="#ffd76a" stroke="#8a5a00" stroke-width=".6"/>',
+ T:'<path d="M22.5 5c-5.5 0-9 4-9 9.5 0 3 1.4 5.4 3.4 7L15 34h15l-1.9-12.5c2-1.6 3.4-4 3.4-7C31.5 9 28 5 22.5 5z"/><path d="M15.5 14.5h14l-1.2 3.2h-11.6z" fill="#D" stroke="none"/><circle cx="19.6" cy="16" r="1.2" fill="#S" stroke="none"/><circle cx="25.4" cy="16" r="1.2" fill="#S" stroke="none"/><path d="M13 34h19v3h-19z"/>'+PB, // 도적: 복면 쓴 얼굴
+ L:'<path d="M14 9c-3 2-3 6 0 8l3-2c-1.5-1-1.5-3 0-4zM31 9c3 2 3 6 0 8l-3-2c1.5-1 1.5-3 0-4z"/><path d="M17 15h11l2 6-2 6 3 7h-17l3-7-2-6z"/><circle cx="20.5" cy="18.5" r="1.1" fill="#D" stroke="none"/><circle cx="24.5" cy="18.5" r="1.1" fill="#D" stroke="none"/><path d="M18.5 23.5h8M18 27h9" stroke="#D" fill="none" stroke-width=".9"/>'+PB, // 랍스터: 집게 두 개
+ M:'<path d="M12 8l5 6M33 8l-5 6" stroke-width="2.2"/><path d="M22.5 11c-7 0-11 5-11 11 0 4 1.5 7 3.5 9l-1.5 5h18l-1.5-5c2-2 3.5-5 3.5-9 0-6-4-11-11-11z"/><circle cx="18.5" cy="20" r="2" fill="#D" stroke="none"/><circle cx="26.5" cy="20" r="2" fill="#D" stroke="none"/><path d="M17 27l2 2 2-2 1.5 2 1.5-2 2 2 2-2" fill="none" stroke="#D" stroke-width="1"/>'+PB, // 괴물(중립)
+ K2:'<circle cx="14.5" cy="11.5" r="4"/><circle cx="30.5" cy="11.5" r="4"/><circle cx="22.5" cy="18" r="9"/><circle cx="19" cy="16" r="1.3" fill="#D" stroke="none"/><circle cx="26" cy="16" r="1.3" fill="#D" stroke="none"/><path d="M19.5 21.5q3 2.6 6 0" fill="none" stroke="#D"/><circle cx="22.5" cy="20.4" r="1.4" fill="#D" stroke="none"/><path d="M15 27.5h15l2 8.5h-19z"/>'+PB, // 아기곰(아기곰 증강): 둥근 귀가 달린 곰 얼굴
  K:'<path d="M21 3h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/><path d="M22.5 13c-5 0-7 4-6 8-5-2-9 1-8 5 1 3 4 5 5 7h18c1-2 4-4 5-7 1-4-3-7-8-5 1-4-1-8-6-8z"/><path d="M13 33h19v3h-19z"/>'+PB},
-pcSvg=(t,c,sk)=>{const k=sk||pcNet(c)||SKIN.pc, /* 온라인 대전: 각 색은 그 사람이 낀 말 스킨 */w=c==="w",M=PCM[k]||PCM.classic;return`<svg class="pc${M.cls}" viewBox="0 0 45 45"><g${M.f?' filter="url(#ngl)"':""} fill="${w?M.fw:M.fb}" stroke="${w?M.sw:M.sb}" stroke-width="${M.sw2||1.5}" stroke-linejoin="round">${((M.ps&&M.ps[t])||PS[t]).replace(/#D/g,w?M.dw:M.db).replace(/#C/g,w?M.cw:M.cb).replace(/#S/g,w?M.fw:M.fb).replace(/#E/g,w?M.ew:M.eb)}</g>${M.sh2&&M.ps[t]?`<g fill="url(#dsh)" stroke="none">${M.ps[t].replace(/#D/g,"none")}</g>`:""}${M.sh?`<g fill="url(#gsh)" stroke="none">${PS[t].replace(/#D/g,"none")}</g>`:""}</svg>`},FILE="abcdefgh",sqName=i=>FILE[i&7]+(8-(i>>3));
+pcSvg=(t,c,sk)=>{const k=sk||pcNet(c)||SKIN.pc, /* 온라인 대전: 각 색은 그 사람이 낀 말 스킨 */w=c==="w",M=PCM[k]||PCM.classic;return`<svg class="pc${M.cls}" viewBox="0 0 45 45"><g${M.f?' filter="url(#ngl)"':""} fill="${w?M.fw:M.fb}" stroke="${w?M.sw:M.sb}" stroke-width="${M.sw2||1.5}" stroke-linejoin="round">${((M.ps&&M.ps[t])||PS[t]||PS.P).replace(/#D/g,w?M.dw:M.db).replace(/#C/g,w?M.cw:M.cb).replace(/#S/g,w?M.fw:M.fb).replace(/#E/g,w?M.ew:M.eb)}</g>${M.sh2&&M.ps[t]?`<g fill="url(#dsh)" stroke="none">${M.ps[t].replace(/#D/g,"none")}</g>`:""}${M.sh?`<g fill="url(#gsh)" stroke="none">${(PS[t]||PS.P).replace(/#D/g,"none")}</g>`:""}</svg>`},FILE="abcdefgh",sqName=i=>FILE[i&7]+(8-(i>>3));
 
 /* ============ 2) 공통 엔진 (UI/모드 무관) ============ */
 const Engine=(()=>{
@@ -1951,7 +1955,7 @@ const Engine=(()=>{
   const dbl=p.t==="P"&&Math.abs(mv.to-mv.from)===16;
   return{...s,b,cap,ep:dbl?{sq:(mv.from+mv.to)/2,pawn:mv.to,by:p.c}:null,hm:(p.t==="P"||cap)?0:s.hm+1,last:[mv.from,mv.to]};
  }
- function legal(s,i,kc){const p=s.b[i];if(s.free)return pseudo(s,i);return pseudo(s,i).filter(m=>{const q=s.b[m.to];if(kc&&q&&q.t==="K")return true;return !inCheck(apply(s,m).b,p.c)})}
+ function legal(s,i,kc){const p=s.b[i];if(s.free)return pseudo(s,i);return pseudo(s,i).filter(m=>{const q=s.b[m.to];if(kc&&q&&q.t==="K")return true;return !inCheck(m.buy?(()=>{const b2=s.b.slice();b2[m.to]={...b2[m.to],c:p.c,f:p.f};return b2})():apply(s,m).b,p.c)})}
  function all(s,kc){const o=[];for(let i=0;i<64;i++){const p=s.b[i];if(p&&p.c===s.turn)o.push(...legal(s,i,kc))}return o}
  function insufficient(b){
   const ps=b.filter(p=>p&&p.t!=="K");if(!ps.length)return true;
@@ -1993,7 +1997,7 @@ const AUGS={
  prayer:{n:"기도",p:1,d:"획득 즉시 내 나이트가 모두 비숍으로 바뀌어요."},
  afterimage:{n:"잔상",p:1,d:"내 퀸이 상대 퀸을 잡으면 이동 전 칸에 퀸이 하나 더 생겨요."},
  guard:{n:"경계",p:1,d:"내 기물이 잡히면 킹이 상대의 다음 차례가 끝날 때까지 보호받아요."},
- water:{n:"급수",p:1,d:"나이트가 맨 왼쪽/오른쪽 파일로 이동하면 그 나이트가 한 번 더 움직여요. (확인 필요: 같은 나이트로 한정)"},
+ water:{n:"급수",p:1,d:"나이트가 맨 왼쪽/오른쪽 파일로 이동하면 그 나이트가 한 번 더 움직여요."},
  backknight:{n:"뒤로 가는 나이트",p:1,d:"나이트가 뒤로 가며 기물을 잡으면 내 차례가 유지돼요."},
  horse:{n:"승마",d:"사용: 이번 차례 동안 킹이 나이트처럼도 움직여요."},
  taunt:{n:"도발",d:"사용: 상대의 모든 기물이 다음 차례에 뒤로 갈 수 없어요."},
@@ -2007,17 +2011,17 @@ const AUGS={
  freeze:{n:"빙결",d:"사용: 무작위 상대 기물 3개를 3턴 동안 빙결시켜요(❄)."},
  blizzard:{n:"블리자드",d:"사용: 양쪽 킹을 3수 동안 얼려요(❄)."},
  evac:{n:"긴급 피난",d:"사용: 무작위 내 기물(킹 제외) 최대 3개가 자기 진영 쪽으로 한 칸 후퇴해요. 피난한 기물은 이번 턴에 기물을 잡을 수 없어요. (고르기 대신 무작위)"},
- panic:{n:"패닉",d:"사용: 이 차례를 마치면 무작위 상대 기물 2개(킹 제외)가 이동 범위 내 빈 칸으로 흩어져요. (확인 필요: 빈 칸만)"},
+ panic:{n:"패닉",d:"사용: 무작위 상대 기물 2개(킹 제외)가 상대의 다음 턴에 이동 범위 안의 무작위 칸으로 옮겨진 채 시작해요."},
  blackbox:{n:"검은 상자",d:"사용: 무작위 능동 증강 하나가 즉시 발동돼요."},
  advance:{n:"부정출발",o:1,p:1,r:"COMMON",d:"모든 아군 기물이 2칸 전진된 상태로 시작합니다."},
  london:{n:"런던 시스템",o:1,p:1,r:"COMMON",d:"런던 시스템의 첫 7수(d4·e3·c3·Bf4·Nf3·Nbd2·Bd3)가 진행된 상태로 내 진영을 배치합니다."},
  rocket:{n:"로켓",o:1,p:1,r:"RARE",d:"아군 룩이 각각 첫 이동에 한해 아마존처럼 움직일 수 있습니다."},
  hill:{n:"언덕의 왕",o:1,p:1,r:"COMMON",d:"킹이 보드 중앙 4칸으로 들어오면 아마존처럼 움직일 수 있습니다."},
- vanguard:{n:"선봉",o:1,p:1,r:"COMMON",d:"제일 선두에 있는 아군 폰이 하나라면, 해당 폰은 대각선으로도 이동할 수 있습니다. (확인 필요: 앞쪽 빈 대각선으로 해석)"},
+ vanguard:{n:"선봉",o:1,p:1,r:"COMMON",d:"제일 선두에 있는 아군 폰이 하나라면, 해당 폰은 대각선으로도 이동할 수 있습니다."},
  martyr:{n:"순교",o:1,p:1,r:"RARE",d:"비숍을 전부 희생하여 모든 아군 폰에 가호를 부여합니다."},
  notice:{n:"예고장",o:1,p:1,r:"COMMON",d:"상대 무작위 비폰 기물(킹 제외) 하나에 예고장(✉)을 보냅니다."},
  geneva:{n:"제네바 협약",o:1,p:1,r:"COMMON",d:"상대방 퀸이 아군 폰을 잡을 수 없습니다."},
- zonber:{n:"존버",o:1,p:1,r:"COMMON",d:"무작위 아군 폰 하나가 28수 뒤 퀸으로 승진합니다. (확인 필요: 내 이동 28번 기준, 고르기 대신 무작위)"},
+ zonber:{n:"존버",o:1,p:1,r:"COMMON",d:"획득 시 아군 a파일 폰 하나가 지정돼요(없으면 무작위 폰). 그 폰은 28수 뒤 퀸으로 승진합니다."},
  dash:{n:"질주",o:1,p:1,r:"COMMON",d:"폰이 첫 번째 이동으로 세 칸까지 갈 수 있습니다."},
  d4:{n:"d4",o:1,p:1,r:"COMMON",d:"상대 기물과 아군 킹이 d4에 도착할 수 없습니다. 흑일 경우 d5."},
  ban:{n:"선공권",o:1,p:1,r:"RARE",d:"상대방이 첫 8수 동안 기물을 잡을 수 없게 됩니다. 단, 기물이 잡히거나 체크 시 제한이 해제됩니다."},
@@ -2098,7 +2102,7 @@ const AUGS={
  zug:{n:"추크츠방",r:"COMMON",d:"사용: 상대는 이번에 반드시 킹을 움직여야 해요. 상대 킹이 움직일 수 없으면 쓸 수 없어요."},
  mind:{n:"마인드 컨트롤",r:"EPIC",d:"사용: 무작위 내 기물(킹 제외) 하나를 희생하면, 그보다 점수가 낮은 무작위 상대 기물 하나가 내 편이 돼요. (고르기 대신 무작위)"},
  invert:{n:"반전",r:"COMMON",d:"사용: 내 나이트/비숍 하나를 희생하면, 이번 차례 동안 내 룩과 비숍의 움직임이 서로 바뀌어요."},
- gale:{n:"강풍",r:"RARE",d:"사용: 3수 뒤, 주변 8칸에 다른 메이저 피스(퀸·룩)가 없는 모든 메이저 피스가 사라져요. (확인 필요: 3수 = 양쪽 합쳐 6플라이)"},
+ gale:{n:"강풍",r:"RARE",d:"사용: 3수 뒤, 주변 8칸에 아무 기물(아군·적군)도 없는 모든 기물이 사라져요. 킹도 예외가 아니에요."},
  dbl:{n:"더블 체크",p:1,r:"RARE",d:"서로 다른 내 기물 2개 이상이 동시에 상대 킹을 공격하면 즉시 승리해요."},
  palace:{n:"궁성",r:"RARE",d:"사용: 상대 킹 주변 3×3 칸에 궁성을 지어요. 상대 킹은 스스로 움직여 궁성을 나갈 수 없어요."},
  squire:{n:"견습 기사단",o:1,p:1,r:"COMMON",d:"아군 b·g파일 폰이 종자가 되어 옆 칸의 적도 잡을 수 있어요."},
@@ -2109,66 +2113,66 @@ const AUGS={
  alfil:{n:"코끼리 탈출",o:1,p:1,r:"COMMON",d:"대각선으로 두 칸 뛰는(기물을 넘을 수 있는) 알필 두 마리가 생겨요."},
  qknight:{n:"퀸의 기병대",o:1,p:1,r:"COMMON",d:"아군 퀸 파일 폰이 나이트로 바뀌어요."},
  checkers:{n:"체커",o:1,p:1,r:"COMMON",d:"대각선으로만 한 칸 움직이고 잡는 체커 4개가 생겨요."},
- thief:{n:"도적",o:1,p:1,r:"COMMON",d:"아군 퀸이 도적으로 바뀌어 잠복해요. 잠복이 풀린 채로 내 턴이 끝나면 사라져요. (확인 필요: 재잠복 조건 단순화)"},
+ thief:{n:"도적",o:1,p:1,r:"COMMON",d:"아군 퀸이 도적으로 바뀌고 잠복·수배를 얻어요. 도적은 가로세로 3칸까지 기물을 뛰어넘어 움직이고(잡지는 못해요), 기물을 뛰어넘으면 한 번 더 움직여요. 멈춘 곳 주변에 상대 기물이 있으면 체포돼요."},
  wanted:{n:"수배",o:1,p:1,r:"COMMON",d:"무작위 상대 원거리 기물 하나가 잠복하며 수배돼요. 그 기물을 잡으면 한 번 더 움직일 수 있어요."},
- fianchetto:{n:"피앙케토",o:1,p:1,r:"COMMON",d:"상대 폰은 아군 비숍이 있는 대각선 위 칸에 들어올 수 없어요. (확인 필요: 단순화)"},
+ fianchetto:{n:"피앙케토",o:1,p:1,r:"COMMON",d:"아군 비숍이 피앙케토 대각선(긴 대각선 두 줄)에 있으면, 상대 폰은 그 대각선 위로 새로 들어올 수 없어요."},
  grudge:{n:"원한",o:1,p:1,r:"RARE",d:"무작위 아군 비폰 기물 하나가 원한을 품어요. 잡히면 잡은 기물도 함께 사라져요."},
  otherworld:{n:"이세계",o:1,p:1,r:"RARE",d:"무작위 아군 폰 하나가 사라지고, 14수 뒤 같은 자리(막혀 있으면 그 기물을 잡으며)에 마법사(퀸처럼 움직임)가 나타나요."},
  herald:{n:"전령",o:1,p:1,r:"RARE",d:"룩 하나가 전령이 돼요. 전령이 처음 기물을 잡으면 그 기물의 행마를 배워요."},
  qgambit:{n:"퀸즈 갬빗",o:1,p:1,r:"RARE",d:"퀸 파일 폰이 한 칸 전진하고, 퀸 파일 폰과 무작위 파일 폰이 가호를 얻어요."},
  princess:{n:"프린세스",o:1,p:1,r:"RARE",d:"룩 하나가 프린세스(룩+나이트)로 바뀌어요."},
- windmill:{n:"네덜란드",o:1,p:1,r:"EPIC",d:"아군 룩과 마이너 피스가 모두 풍차가 돼요(한 칸 어디로든도 움직일 수 있음). (확인 필요: 단순화)"},
+ windmill:{n:"네덜란드",o:1,p:1,r:"EPIC",d:"아군 룩·나이트·비숍이 모두 풍차가 돼요. 풍차는 움직일 때마다 룩과 비숍 행마를 번갈아 써요."},
  horde:{n:"호드",o:1,p:1,r:"EPIC",d:"킹을 뺀 모든 아군 기물이 사라지고, 보드 하단이 폰으로 가득한 호드 진형으로 바뀌어요."},
  bigbishop:{n:"BISHOP",o:1,p:1,r:"EPIC",d:"아군 비숍 하나가 조금 더 큰 비숍(비숍+한 칸 어디로든)이 돼요."},
  bigrook:{n:"ROOK",o:1,p:1,r:"EPIC",d:"아군 룩 하나가 조금 더 큰 룩(룩+한 칸 어디로든)이 돼요."},
  golem:{n:"메가체스트론",o:1,p:1,r:"LEGEND",d:"아군 폰이 모두 사라지고, 그 중 한 자리에 거신병(퀸+나이트 행마)이 나타나요."},
- merchant:{n:"상인 조합",o:1,p:1,r:"LEGEND",d:"킹이 상인을 겸해 퀸처럼도 움직일 수 있어요(여전히 킹이에요). (확인 필요: 골드 매수 단순화)"},
+ merchant:{n:"상인 조합",o:1,p:1,r:"LEGEND",d:"아군 킹이 상인이 돼요. 상인은 움직일 수 없고 3수마다 1골드를 얻어요. 골드로 상대 기물을 매수해 내 편으로 만들어요(잡기 판정). 가격: 폰 2, 나이트·비숍 3, 룩 5, 퀸 9, 킹 20."},
  pawnchain:{n:"폰 체인",o:1,p:1,r:"LEGEND",d:"획득 시 상대 폰이 모두 사슬로 묶여 서로 2칸 넘게 떨어질 수 없어요."},
- longep:{n:"롱파상",p:1,r:"COMMON",d:"아군 폰이 거리와 상관없이, 상대가 방금 두 칸 전진한 폰을 앙파상 할 수 있어요. (확인 필요: 단순화)"},
+ longep:{n:"롱파상",p:1,r:"COMMON",d:"아군 폰이 거리와 상관없이, 상대가 방금 두 칸 전진한 폰을 앙파상 할 수 있어요."},
  stealth:{n:"잠복",r:"COMMON",d:"사용: 무작위 아군 기물 하나를 잠복시켜요. 잠복한 기물은 상대가 잡을 수 없고, 움직이면 풀려요."},
  cleanup:{n:"클린업",r:"COMMON",d:"사용: 무작위 아군 기물 최대 3개를 보드에서 지워요."},
- ruletix:{n:"규칙 티켓",r:"COMMON",d:"사용: 휴전·전원 가호·상대 동결 중 무작위 하나가 다음 내 턴부터 적용돼요. (확인 필요: 규칙 종류 단순화)"},
- gun3:{n:"알레킨의 머신건",r:"COMMON",d:"사용: 서로 붙어 있는 아군 기물 3개가 있으면 모두 영구 가호를 얻어요. (확인 필요: 대형 조건 단순화)"},
- quantum:{n:"양자 역학",r:"COMMON",d:"사용: 무작위 아군 기물 하나가 이번 턴에 기물을 잡지 못해요(중첩 이동). (확인 필요: 단순화)"},
+ ruletix:{n:"규칙 티켓",r:"COMMON",d:"사용: 무작위 규칙 4개(붕괴·포탈·컨베이어·괴물) 중 하나가 다음 내 턴부터 적용돼요."},
+ gun3:{n:"알레킨의 머신건",r:"COMMON",d:"사용: 같은 파일에 앞에서부터 룩-룩-퀸(알레킨의 총)을 이루고 있으면 세 기물 모두 영구 보호(잡히지 않음)를 얻어요."},
+ quantum:{n:"양자 역학",r:"COMMON",d:"사용: 이번 턴에 움직이는 기물이 무작위 도착지 한 곳과 중첩돼요(두 곳에 동시에 있음). 이 이동으로는 기물을 잡을 수 없어요."},
  conveyor:{n:"컨베이어",r:"COMMON",d:"사용: 무작위 파일에 컨베이어를 설치해요. 다음 턴부터, 그 파일의 기물이 상대 쪽으로 한 칸씩 밀려요."},
  dodge:{n:"회피",r:"COMMON",d:"사용: 무작위 아군 기물 하나에 회피(가호)를 부여해요."},
  convertrite:{n:"광신적 의식",r:"COMMON",d:"사용: 킹을 뺀 무작위 상대 기물 하나가 광신도로 변해요. 광신도를 잡으면 잡은 기물도 함께 사라져요."},
  encourage:{n:"독려",p:1,r:"COMMON",d:"아군 킹 주변 8칸의 아군 기물이 계속 가호를 받아요."},
  roller:{n:"롤러",r:"COMMON",d:"사용: 3수 동안, 아군 룩이 이동하면 그 방향으로 한 칸 더 미끄러져요."},
  scarecrow:{n:"허수아비",r:"COMMON",d:"사용: 아군 기물 하나를 희생해 그 자리를 표시해요. 3수 뒤 그 자리에 허수아비(못 움직이지만 가호 있음)가 생겨요."},
- descent:{n:"강림",r:"RARE",d:"사용: 아군 퀸 하나를 하늘로 올려요. 3수 뒤 무작위 빈 칸에 내려와요. (확인 필요: 착지 칸 무작위로 단순화)"},
+ descent:{n:"강림",r:"RARE",d:"사용: 아군 퀸 하나를 하늘로 올리고 착지할 칸을 정해요(무작위). 7수 뒤 그 칸에 착지해요(상대 기물이 있으면 잡아요)."},
  roulette:{n:"랜덤룰렛",r:"RARE",d:"사용: 무작위 메이저 피스(퀸·룩) 하나가 완전히 무작위 기물로 바뀌어요."},
  metal:{n:"메탈",r:"RARE",d:"사용: 무작위 아군 원거리 기물 하나가 금속화돼요(가호처럼 공격을 한 번 막아요)."},
  counter:{n:"반격",r:"RARE",d:"사용: 무작위 아군 폰 하나가 반격을 얻어요. 잡히면 잡은 기물도 함께 사라져요."},
  contract:{n:"봉건 계약",r:"RARE",d:"사용: 아군 폰과 비폰 기물 하나를 계약해요. 폰이 잡히면 계약된 기물이 공격한 기물을 없애요."},
  rampart:{n:"봉쇄",r:"RARE",d:"사용: 아군 킹 주변 8칸의 빈칸에 3수 동안 엄폐물을 세워요. 엄폐물엔 기물이 들어갈 수 없어요."},
  offset:{n:"상쇄",r:"RARE",d:"사용: 무작위 아군 기물 하나에 상쇄를 부여해요. 처음 공격받으면 공격한 기물과 함께 사라져요."},
- schrodinger:{n:"슈뢰딩거의 폰",r:"RARE",d:"사용: 무작위 아군 폰 4개가 이번 턴에 기물을 잡지 못해요. (확인 필요: 중첩 효과 단순화)"},
+ schrodinger:{n:"슈뢰딩거의 폰",r:"RARE",d:"사용: 무작위 아군 폰 4개가 바로 뒷칸과 중첩돼요(뒤가 막혀 있으면 안 돼요). 그 폰들은 이번 턴에 기물을 잡을 수 없어요."},
  bomber:{n:"자폭병",r:"RARE",d:"사용: 무작위 아군 폰 하나가 자폭병이 돼요. 잡히면 주변 3×3이 모두 폭발해요(아군도 사라져요)."},
  infiltrate:{n:"잠입",p:1,r:"RARE",d:"아군 기물이 상대 홈 랭크에 들어갔을 때 주변에 적이 없으면 잠복해요."},
  outpost:{n:"전초기지",r:"RARE",d:"사용: 상대 진영에 가장 가까운 아군 기물 하나가 가호를 얻어요. 다음에 움직이면 사라져요."},
  assemble:{n:"조립",p:1,r:"RARE",d:"아군 룩이 상대 비숍을, 아군 비숍이 상대 룩을 잡으면 그 자리에서 퀸으로 바뀌어요."},
- castlex:{n:"캐슬링",r:"RARE",d:"사용: 킹과 같은 줄·대각선의 아군 룩 하나와 위치를 바꿔요. (확인 필요: 단순화)"},
+ castlex:{n:"캐슬링",r:"RARE",d:"사용: 킹과 같은 직선·대각선에 있는 룩 하나와 캐슬링해요(보통 조건 무시, 도착 칸의 기물은 잡아요). 턴을 쓰지 않아요."},
  insight:{n:"통찰",r:"RARE",d:"사용: 상대의 좋은 효과를 지우고, 아군의 나쁜 효과를 지워요."},
  trojan:{n:"트로이 목마",r:"RARE",d:"사용: 무작위 아군 나이트 하나를 몰래 지정해요. 잡히면 잡은 기물이 즉시 사라지고 시작 칸에 아군 폰이 생겨요."},
- freemove:{n:"프리 무브",r:"RARE",d:"사용: 아군 기물 최대 3개가 즉시 한 칸씩 이동해요(기물은 못 잡아요). (확인 필요: 예약 없이 즉시 적용으로 단순화)"},
+ freemove:{n:"프리 무브",r:"RARE",d:"사용: 아군 기물 최대 3개의 이동을 미리 선언하고 턴을 마쳐요. 상대가 둔 뒤 순서대로 움직이고, 그 턴에는 기물을 잡을 수 없어요."},
  sacrif:{n:"희생",r:"RARE",d:"사용: 무작위 아군 기물 하나를 처형하고, 그보다 가치 낮은 아군 기물 하나가 3턴 동안 가호를 얻어요."},
  mann:{n:"만",r:"EPIC",d:"사용: 무작위 아군 마이너 피스 하나가 만(킹처럼 한 칸, 캐슬링 불가)으로 바뀌어요."},
  bind:{n:"봉인",r:"EPIC",d:"사용: 킹을 뺀 무작위 상대 기물 하나가 다음 2수 동안 움직일 수 없어요."},
- weak:{n:"부상",p:1,r:"EPIC",d:"상대 나이트의 돌진 능력을 약화시켜요. (확인 필요: 대응되는 능력이 없어 현재는 효과 없음)"},
+ weak:{n:"부상",p:1,r:"EPIC",d:"상대 나이트가 상하좌우 바로 옆 칸을 뛰어넘을 수 없어요(그 칸이 막혀 있으면 그쪽으로 못 가요)."},
  invis:{n:"은신",r:"EPIC",d:"사용: 무작위 아군 비숍 하나가 상대에게 보이지 않게 돼요. 움직이면 풀려요."},
  chimera:{n:"키메라",r:"EPIC",d:"사용: 무작위 아군 메이저 피스 하나가 퀸+나이트로 바뀌어요."},
  parry:{n:"패링",r:"EPIC",d:"사용: 무작위 아군 기물 하나가 패링을 얻어요. 다음 공격을 40% 확률로 반격해 공격한 기물을 없애요."},
- ghost:{n:"고스트",p:1,r:"EPIC",d:"획득 시 아군 폰이 모두 고스트(잠복)가 돼요. 움직이면 드러나요. (확인 필요: 단순화)"},
+ ghost:{n:"고스트",p:1,r:"EPIC",d:"획득 시 아군 폰이 모두 고스트가 돼요. 아군 원거리 기물(룩·비숍·퀸)이 고스트를 통과해 움직일 수 있어요."},
  mongolian:{n:"몽골리안 갬빗",p:1,r:"LEGEND",d:"획득 시 킹을 뺀 아군 기물이 모두 나이트로 바뀌어요."},
- trolley:{n:"트롤리",r:"LEGEND",d:"사용: 무작위 상대 기물 두 묶음 중 가치가 낮은 쪽이 모두 사라져요. (확인 필요: 즉시 적용으로 단순화)"},
+ trolley:{n:"트롤리",r:"LEGEND",d:"사용: 턴을 마치고 상대에게 트롤리를 보내요. 상대는 두 선로 중 하나를 골라 그 위의 기물들을 희생해야 해요."},
  illusion:{n:"환각",r:"COMMON",d:"사용: 5수 동안 상대에게 아군 기물이 모두 퀸으로 보여요(실제 행마엔 영향 없어요)."},
  squad:{n:"결사대",r:"COMMON",d:"사용: 무작위 파일의 아군 폰이 모두 광신도로 바뀌어요. 광신도를 잡으면 잡은 기물도 사라져요."},
- summon:{n:"뒤틀린 소환",r:"COMMON",d:"사용: 아군 퀸 하나를 희생해요. 3수 뒤 그 자리와 무작위 빈 칸에 괴물(퀸+나이트)이 나타나요. (확인 필요: 단순화)"},
+ summon:{n:"뒤틀린 소환",r:"COMMON",d:"사용: 아군 퀸 하나와 빈 칸 하나를 정해요(무작위). 턴이 끝나면 퀸을 희생하고 두 칸에 괴물을 소환해요. 괴물은 중립 기물로 스스로 킹처럼 움직이며 주변 기물을 잡아먹고, 보통 기물로는 잡을 수 없어요."},
  morph:{n:"변이",p:1,r:"COMMON",d:"아군 폰이 마지막 줄에 도달하면 괴물(퀸+나이트)로 승급할 수 있어요."},
  bunker:{n:"엄폐물 설치",r:"COMMON",d:"사용: 무작위 빈 칸 주변에 3수 동안 엄폐물을 설치해요. 엄폐물엔 기물이 들어갈 수 없어요."},
  vip:{n:"귀빈",r:"COMMON",d:"사용: 무작위 폰 하나를 지정해요. 3수 뒤 살아있으면 귀빈(가호 두른 퀸)으로 바뀌어요."},
- lobster:{n:"랍스터",r:"COMMON",d:"사용: 무작위 빈 칸 하나를 지정해요. 한 수 뒤 그 자리에 랍스터(비숍처럼 움직임)가 나타나요. (확인 필요: 단순화)"},
+ lobster:{n:"랍스터",r:"COMMON",d:"사용: 빈 칸 하나를 정해요(무작위). 1수 뒤 그 칸에 랍스터(바로 앞·앞 대각선 3칸으로만 이동)를 소환해요."},
  redcard:{n:"레드카드",r:"COMMON",d:"사용: 가장 많이 잡은 비킹 기물(진영 무관)을 다음 증강 선택 때까지 보드에서 치워요."},
  trial:{n:"마녀재판",r:"COMMON",d:"사용: 킹을 뺀 무작위 상대 기물 하나가 다음 2수 동안 기물을 잡을 수 없어요."},
  spy:{n:"스파이",r:"COMMON",d:"사용: 무작위 상대 폰 최대 2개를 몰래 포섭해요. 그 폰들이 승급하면 아군 기물이 돼요."},
@@ -2186,9 +2190,9 @@ const AUGS={
  moving:{n:"무빙",p:1,r:"EPIC",d:"같은 아군 기물을 5번 연속 움직이면 그 기물이 가호를 얻어요."},
  threeday:{n:"삼일천하",r:"EPIC",d:"사용: 무작위 아군 나이트 하나가 3턴 동안 아마존(퀸+나이트)이 돼요. 시간이 지나면 다시 나이트로 돌아가요."},
  cub:{n:"아기곰",r:"EPIC",d:"사용: 아군 퀸 하나를 희생해 그 자리에 아기곰(한 칸 어디로든)이 나타나요. 7수 뒤 곰(퀸+나이트)으로 자라요."},
- portal:{n:"포탈 건",r:"EPIC",d:"사용: 빈 칸 두 곳을 골라요. 그중 한 칸으로 들어오는 기물은 즉시 반대쪽 칸으로 나와요(한 번만 작동). (확인 필요: 단순화)"},
+ portal:{n:"포탈 건",r:"EPIC",d:"사용: 판의 빈 칸 두 곳을 정해(무작위) 다음 내 턴에 포탈을 설치해요. 포탈에 들어간 기물은 반대쪽 포탈로 나오고, 원거리 기물은 포탈을 통과해 움직일 수 있어요."},
  darkmagic:{n:"흑마법",r:"EPIC",d:"사용: 아군 킹 옆 빈 칸에 괴물(퀸+나이트) 하나가 나타나요."},
- collapse:{n:"붕괴",r:"EPIC",d:"사용: 보드 양 끝 파일·랭크의 기물이 모두 사라져요. (확인 필요: 즉시 적용·프로모션 랭크 변경 생략으로 단순화)"},
+ collapse:{n:"붕괴",r:"EPIC",d:"사용: 다음 턴에 양 끝 파일·랭크가 무너져요(그 칸의 기물은 사라지고 다시 들어갈 수 없어요). 프로모션 랭크는 끝에서 두 번째 랭크가 돼요."},
  clone:{n:"복제",p:1,r:"LEGEND",d:"상대가 패시브 증강을 얻을 때마다, 아군도 같은 패시브를 함께 얻어요."}
 
 };
@@ -2198,6 +2202,7 @@ const AUGW={"LUNACY":3.6,"RARE":.8,"EPIC":.4,"LEGEND":.63,"COMMON":1.18,"★☆"
 const AUGW0={...AUGW},AUG_OFF=new Set(); // 관리자 탭의 증강 밸런스 설정(config/augment)이 AUGW와 AUG_OFF(꺼 둔 증강)를 덮어써요
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function augXM(s,i,p,out,h){
+ if(p.c!=="w"&&p.c!=="b")return[]; // 괴물 같은 중립 기물은 스스로 움직임(턴과 무관)
  const r=i>>3,c=i&7,b=s.b,me=p.c,A=s.aug[me].map(a=>a.id),E=s.eff.filter(e=>e.c===me).map(e=>e.k);
  const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],AD=[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
  const raw=t=>{const s2={...s,aug:{w:[],b:[]},eff:[],fz:[],st:[],kp:[],pal:[],bans:[],only:null,b:b.slice()};s2.b[i]={...p,t,pw:false,pawnish:false,lo:false,ka:null};return Engine.pseudo(s2,i)};
@@ -2261,7 +2266,21 @@ function augXM(s,i,p,out,h){
  if(p.t==="P"&&A.includes("vanguard")){const adv=q=>q.f<0?7-(q.h>>3):0,rows=[];b.forEach((q,j)=>{if(q&&q.t==="P"&&q.c===me)rows.push([j>>3,j])});
   const mx=me==="w"?Math.min(...rows.map(x=>x[0])):Math.max(...rows.map(x=>x[0])),top=rows.filter(x=>x[0]===mx);
   if(top.length===1&&top[0][1]===i)[-1,1].forEach(dx=>{if(at(r+p.f,c+dx)===null)mk(r+p.f,c+dx)})}
+ // 도적: 가로세로 3칸까지, 기물을 뛰어넘을 수 있고 빈 칸에만 멈춤(잡기 없음). jmp = 뛰어넘은 기물 수
+ if(p.t==="T"){out.length=0;for(const[a,d]of AD.slice(4))for(let k=1;k<=3;k++){const y=r+a*k,x=c+d*k;if(!Engine.inb(y,x))break;if(!b[y*8+x]){let j=0;for(let u=1;u<k;u++)if(b[(r+a*u)*8+c+d*u])j++;out.push({from:i,to:y*8+x,jmp:j})}}}
+ // 랍스터: 바로 앞과 앞 대각선 3칸(이동·잡기)
+ if(p.t==="L"){out.length=0;const f=me==="w"?-1:1;[[f,0],[f,1],[f,-1]].forEach(([a,d])=>{const q=at(r+a,c+d);if(q!==undefined&&(!q||q.c!==me))mk(r+a,c+d)})}
+ // 상인(상인 조합): 움직이지 못하고, 골드로 살 수 있는 상대 기물을 매수(잡기 판정)
+ if(p.t==="K"&&p.mer){out.length=0;const PR={P:2,N:3,B:3,R:5,Q:9,K:20,A:9,K2:3,T:3,L:2};b.forEach((q,j)=>{if(q&&q.c!==me&&(q.c==="w"||q.c==="b")&&(PR[q.t]||3)<=(p.gold||0))out.push({from:i,to:j,buy:PR[q.t]||3})})}
+ // 고스트: 아군 원거리 기물이 아군 고스트(폰)를 통과
+ if((p.t==="R"||p.t==="B"||p.t==="Q")&&b.some(q=>q&&q.gh&&q.c===me))for(const[a,d]of(p.t==="R"?AD.slice(4):p.t==="B"?AD.slice(0,4):AD)){let y=r+a,x=c+d,ps=false;while(Engine.inb(y,x)){const q=b[y*8+x];if(!q){if(ps)mk(y,x)}else if(q.c===me&&q.gh)ps=true;else{if(ps&&q.c!==me)mk(y,x);break}y+=a;x+=d}}
+ // 포탈(설치된 뒤): 원거리 기물이 빈 포탈 칸에 닿으면 반대쪽 포탈에서 같은 방향으로 이어서 움직임
+ const PT=s.portal&&s.portal.at!=null&&s.n>=s.portal.at?s.portal:null;
+ if(PT&&(p.t==="R"||p.t==="B"||p.t==="Q"))for(const[a,d]of(p.t==="R"?AD.slice(4):p.t==="B"?AD.slice(0,4):AD)){let y=r+a,x=c+d;while(Engine.inb(y,x)&&!b[y*8+x]){const sq=y*8+x;if(sq===PT.a||sq===PT.b){const o2=sq===PT.a?PT.b:PT.a;if(o2===i||b[o2])break;let yy=(o2>>3)+a,xx=(o2&7)+d;while(Engine.inb(yy,xx)){const q=b[yy*8+xx];if(yy*8+xx===i)break;if(!q)mk(yy,xx);else{if(q.c!==me)mk(yy,xx);break}yy+=a;xx+=d}break}y+=a;x+=d}}
  let o=out;
+ o=o.filter(m=>{const q=b[m.to];return !(q&&q.c==="x")&&!(q&&q.prt&&q.c!==me)}); // 괴물은 잡을 수 없음 · 영구 보호(알레킨의 머신건)
+ if(EF("quant")||s.noCapC===me)o=o.filter(m=>!b[m.to]&&!m.ep&&m.epx==null&&!m.buy); // 양자 역학·프리 무브 뒤: 잡기 금지
+ if(s.coll)o=o.filter(m=>{const y=m.to>>3,x=m.to&7;return y>0&&y<7&&x>0&&x<7}); // 붕괴한 가장자리는 못 들어감
  if(p.t==="Q"&&s.aug[opp(me)].some(a=>a.id==="geneva"))o=o.filter(m=>!(b[m.to]&&b[m.to].t==="P"&&b[m.to].c!==me));
  ["w","b"].forEach(x=>{if(s.aug[x].some(a=>a.id==="d4")&&(p.c!==x||p.t==="K")){const sq=x==="w"?35:27;o=o.filter(m=>m.to!==sq)}});
  if((s.bans||[]).some(x=>x.c===me&&x.left>0))o=o.filter(m=>!b[m.to]&&!m.ep);
@@ -2276,11 +2295,13 @@ function augXM(s,i,p,out,h){
  if(p.ch){const j=b.findIndex((q,k)=>q&&q.ch===p.ch&&k!==i);if(j>=0)o=o.filter(m=>ch(m.to,j)<=2)}
  ["w","b"].forEach(x=>{if(p.c===x)return;const ki=b.findIndex(q=>q&&q.t==="K"&&q.c===x),AX=s.aug[x];
   if(ki>=0&&(p.t==="Q"||p.t==="R")&&AX.some(a=>a.id==="majesty"))o=o.filter(m=>ch(m.to,ki)>1);
+  if(p.t==="N"&&AX.some(a=>a.id==="weak"))o=o.filter(m=>{const dr=(m.to>>3)-r,dc=(m.to&7)-c,ar=Math.abs(dr),ac=Math.abs(dc);if(!((ar===2&&ac===1)||(ar===1&&ac===2)))return true; // 부상: 상대 나이트는 다리 칸이 막히면 못 뜀
+   const lr=ar===2?r+Math.sign(dr):r,lc=ac===2?c+Math.sign(dc):c;return !b[lr*8+lc]});
   if(AX.some(a=>a.id==="ironwall"))o=o.filter(m=>{const q=b[m.to];if(!q||q.t!=="R"||q.c!==x)return true;const half=x==="w"?(m.to>>3)>=4:(m.to>>3)<=3;return !(half&&(r===(m.to>>3)||c===(m.to&7)))});
   if(AX.some(a=>a.id==="sync")){const cl=new Set();b.forEach((q,j)=>{if(q&&q.c===x)cl.add(((j>>3)+(j&7))%2)});if(cl.size===1){const my=[...cl][0];o=o.filter(m=>((m.to>>3)+(m.to&7))%2===my)}}
   if(p.t==="K"&&AX.some(a=>a.id==="overwhelm"))o=o.filter(m=>!(b[m.to]&&b[m.to].t==="Q"&&b[m.to].c===x));
-  if(p.t==="P"&&AX.some(a=>a.id==="fianchetto")){const bs=b.map((q,j)=>q&&q.c===x&&q.t==="B"&&(j>>3)===(x==="w"?6:1)&&[1,6].includes(j&7)?j:-1).filter(j=>j>=0);
-   if(bs.length)o=o.filter(m=>!bs.some(sq=>((m.to>>3)-(m.to&7))===((sq>>3)-(sq&7))||((m.to>>3)+(m.to&7))===((sq>>3)+(sq&7))))}});
+  if(p.t==="P"&&AX.some(a=>a.id==="fianchetto")){const D=new Set();b.forEach((q,j)=>{if(q&&q.c===x&&q.t==="B"){if((j>>3)===(j&7))D.add("m");if((j>>3)+(j&7)===7)D.add("a")}});
+   if(D.size){const on=(y,z)=>(D.has("m")&&y===z)||(D.has("a")&&y+z===7);if(!on(r,c))o=o.filter(m=>!on(m.to>>3,m.to&7))}}});
  if(E.includes("relo")){if(p.t==="K")return[];o=o.filter(m=>!b[m.to]&&!m.ep)}
  const pal=p.t==="K"&&(s.pal||[]).find(x=>x.c===me);
  if(pal)o=o.filter(m=>Math.max(Math.abs((m.to>>3)-(pal.sq>>3)),Math.abs((m.to&7)-(pal.sq&7)))<=1);
@@ -2294,7 +2315,7 @@ function augXM(s,i,p,out,h){
   const dist=m=>Math.max(Math.abs((m.to>>3)-r),Math.abs((m.to&7)-c)),dk=m=>Math.sign((m.to>>3)-r)+","+Math.sign((m.to&7)-c),mx={};
   o.forEach(m=>{const k=dk(m);mx[k]=Math.max(mx[k]||0,dist(m))});o=o.filter(m=>dist(m)===mx[dk(m)])}
  const seen=new Set();
- return o.map(m=>p.t==="P"&&!m.promo&&!m.sw&&!m.warp&&(m.to>>3)===(p.f<0?0:7)?{...m,promo:"Q"}:m).filter(m=>{const k=m.to+(m.promo||"")+(m.ep?"e":"")+(m.castle?"c":"")+(m.sw?"s":"")+(m.warp?"w":"")+(m.epx!=null?"x":"");if(seen.has(k))return false;seen.add(k);return true});
+ return o.map(m=>p.t==="P"&&!m.promo&&!m.sw&&!m.warp&&(m.to>>3)===(p.f<0?(s.coll?1:0):(s.coll?6:7))?{...m,promo:"Q"}:m).filter(m=>{const k=m.to+(m.promo||"")+(m.ep?"e":"")+(m.castle?"c":"")+(m.sw?"s":"")+(m.warp?"w":"")+(m.epx!=null?"x":"");if(seen.has(k))return false;seen.add(k);return true});
 }
 const OPEN={
  advance(n,c){const b=n.b.slice();for(let i=0;i<64;i++){const p=n.b[i];if(p&&p.c===c)b[i]=null}
@@ -2303,7 +2324,7 @@ const OPEN={
   [["d2","d4"],["e2","e3"],["c2","c3"],["c1","f4"],["g1","f3"],["b1","d2"],["f1","d3"]].forEach(([x,y])=>{const f=sq(x),g=sq(y);if(b[f]&&b[f].c===c&&!b[g]){b[g]={...b[f],m:true};b[f]=null}});n.b=b},
  martyr(n,c){n.b=n.b.map(p=>p&&p.c===c?(p.t==="B"?null:p.t==="P"?{...p,bl:true}:p):p)},
  notice(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c!==c&&p.t!=="P"&&p.t!=="K"?i:-1).filter(i=>i>=0));if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],nt:true}}},
- zonber(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c===c&&p.t==="P"?i:-1).filter(i=>i>=0));if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],zb:28}}},
+ zonber(n,c){const pw=n.b.map((p,i)=>p&&p.c===c&&p.t==="P"?i:-1).filter(i=>i>=0),af=pw.filter(i=>(i&7)===0),l=af.length?af:shuf(pw); /* a파일 폰 우선 */if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],zb:28}}},
  iqp(n,c){const hs=c==="w"?[12,10]:[52,50];n.b=n.b.slice();hs.forEach(i=>{if(n.b[i]&&n.b[i].t==="P"&&n.b[i].c!==c)n.b[i]=null})},
  ban(n,c){n.bans=[...n.bans,{c:opp(c),left:8}]},
  squire(n,c){const files=[1,6];n.b=n.b.map((p,i)=>p&&p.c===c&&p.t==="P"&&files.includes(i&7)?{...p,sq:true}:p)},
@@ -2314,7 +2335,7 @@ const OPEN={
  alfil(n,c){const row=c==="w"?6:1,b=n.b.slice();[2,5].forEach(f=>{const i=row*8+f;if(!b[i])b[i]={t:"B",c,f:c==="w"?-1:1,m:true,h:i,alf:true}});n.b=b},
  qknight(n,c){n.b=n.b.map((p,i)=>p&&p.c===c&&p.t==="P"&&(i&7)===3?{t:"N",c,f:p.f,m:true,h:p.h}:p)},
  checkers(n,c){const row=c==="w"?5:2,b=n.b.slice();[1,3,4,6].forEach(f=>{const i=row*8+f;if(!b[i])b[i]={t:"N",c,f:c==="w"?-1:1,m:true,h:i,ckr:true}});n.b=b},
- thief(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="Q"?{...p,hid:true,thf:true}:p)},
+ thief(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="Q"?{...p,t:"T",hid:true,thf:true,wtd:true,m:true}:p)},
  wanted(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c!==c&&(p.t==="R"||p.t==="B"||p.t==="Q")?i:-1).filter(i=>i>=0));if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],hid:true,wtd:true}}},
  grudge(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c===c&&p.t!=="K"&&p.t!=="P"?i:-1).filter(i=>i>=0));if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],fan:true}}},
  otherworld(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c===c&&p.t==="P"?i:-1).filter(i=>i>=0));if(l.length){const sq=l[0];n.b=n.b.slice();n.b[sq]=null;n.sched=[...n.sched,{at:(n.n||0)+14,sq,data:{t:"Q",c,ka:["N"]}}]}},
@@ -2322,16 +2343,16 @@ const OPEN={
  qgambit(n,c){const f=3,row=c==="w"?6:1,i=row*8+f,y=i+(c==="w"?-8:8),b=n.b.slice();if(b[i]&&!b[y]){b[y]={...b[i],m:true};b[i]=null}
   n.b=b.map((p,j)=>p&&p.c===c&&p.t==="P"&&((j&7)===f)?{...p,bl:true}:p)},
  princess(n,c){const l=n.b.map((p,i)=>p&&p.c===c&&p.t==="R"?i:-1).filter(i=>i>=0);if(l.length){const i=l[Math.random()*l.length|0];n.b=n.b.slice();n.b[i]={...n.b[i],ka:["N"]}}},
- windmill(n,c){n.b=n.b.map(p=>p&&p.c===c&&(p.t==="R"||p.t==="N"||p.t==="B")?{...p,big:true}:p)},
+ windmill(n,c){n.b=n.b.map(p=>p&&p.c===c&&(p.t==="R"||p.t==="N"||p.t==="B")?{...p,t:p.t==="B"?"B":"R",wm:true,m:true}:p)},
  horde(n,c){const b=n.b.slice();for(let i=0;i<64;i++){if(b[i]&&b[i].c===c&&b[i].t!=="K")b[i]=null}
   const rows=c==="w"?[4,5,6]:[1,2,3];rows.forEach(rr=>{for(let f=0;f<8;f++){const i=rr*8+f;if(!b[i])b[i]={t:"P",c,f:c==="w"?-1:1,m:rr!==(c==="w"?6:1),h:i}}});n.b=b},
  bigbishop(n,c){const l=n.b.map((p,i)=>p&&p.c===c&&p.t==="B"?i:-1).filter(i=>i>=0);if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],big:true}}},
  bigrook(n,c){const l=n.b.map((p,i)=>p&&p.c===c&&p.t==="R"?i:-1).filter(i=>i>=0);if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],big:true}}},
  golem(n,c){const b=n.b.slice();let spot=-1;for(let i=0;i<64;i++)if(b[i]&&b[i].c===c&&b[i].t==="P"){if(spot<0)spot=i;b[i]=null}
   if(spot>=0)b[spot]={t:"Q",c,f:c==="w"?-1:1,m:true,h:spot,ka:["N"]};n.b=b},
- merchant(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="K"?{...p,ka:[...(p.ka||[]),"Q"]}:p)},
+ merchant(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="K"?{...p,mer:true,gold:0,gc:0,m:true}:p)},
  pawnchain(n,c){n.b=n.b.map(p=>p&&p.c!==c&&p.t==="P"?{...p,chlk:true}:p)},
- ghost(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="P"?{...p,hid:true}:p)},
+ ghost(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="P"?{...p,gh:true}:p)},
  mongolian(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t!=="K"?{t:"N",c,f:p.f,m:true,h:p.h}:p)}
 
 };
@@ -2370,7 +2391,7 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   const n={...s,aug:{...s.aug,[me]:s.aug[me].map(x=>x===a?{...x,used:true}:x)},eff:[...s.eff],fz:[...s.fz],st:[...s.st],kp:[...s.kp]};
   let k=id;if(id==="blackbox")k=shuf(Object.keys(AUGS).filter(x=>!AUGS[x].p&&x!=="blackbox"))[0];
   const idx=f=>n.b.map((p,i)=>p&&f(p,i)?i:-1).filter(i=>i>=0),setP=(i,o)=>{n.b=n.b.slice();n.b[i]={...n.b[i],...o}};
-  const rnd=a=>a[Math.random()*a.length|0];
+  const rnd=a=>a[Math.random()*a.length|0];let pass=false; // pass: 이 카드를 쓰면 턴이 끝남(트롤리·프리 무브)
   const E={horse:[me,1],taunt:[you,1],ice:[you,3],relo:[me,2],split:[me,1],wang:[me,3],truce:["*",2],brk:[me,1],enpass:[me,1],social:[you,1],oops:[you,1],othello:[me,1],ghillie:[me,3],sniper:[me,1],overtake:[me,1],swapk:[me,1],rotate:[me,1],kinship:[me,1],swapx:[me,1],mirror:[me,1],e4:[me,1]};
   if(E[k])n.eff.push({k,c:E[k][0],left:E[k][1]});
   else if(k==="storm"){const b0=n.b,b=b0.slice();for(let i=0;i<64;i++){const p=b0[i];if(p&&p.t==="P"&&p.c===me){const y=i+p.f*8;if(y>=0&&y<64&&!b0[y]&&!b[y]){b[y]={...p,m:true,t:(y>>3)===(p.f<0?0:7)?"Q":"P"};b[i]=null}}}n.b=b} // 원래 판(b0) 기준으로 한 칸씩만: 앞 칸으로 옮긴 폰을 다시 옮기지 않음
@@ -2425,32 +2446,41 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
    if(n.b[kp.h])return{...s,msg:"시작 칸이 비어 있지 않아 사용할 수 없어요"};n.b=n.b.slice();n.b[ki]=null;n.b[kp.h]={...kp,m:false,ck:false}}
   else if(k==="stealth"){const l=shuf(idx(p=>p.c===me));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{hid:true})}
   else if(k==="cleanup"){const l=shuf(idx(p=>p.c===me&&p.t!=="K")).slice(0,3);if(!l.length)return{...s,msg:"대상이 없어요"};n.b=n.b.slice();l.forEach(i=>n.b[i]=null)}
-  else if(k==="ruletix"){const ch2=rnd(["truce","allbl","frz"]);n.sched=[...n.sched,{at:s.n+1,data:{t:"ruletix",c:me,ch:ch2}}]}
-  else if(k==="gun3"){const l=idx(p=>p.c===me);let hit=null;for(const i of l){let cnt=0;for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){if(!a&&!d)continue;const y=(i>>3)+a,x=(i&7)+d;if(Engine.inb(y,x)&&n.b[y*8+x]&&n.b[y*8+x].c===me)cnt++}if(cnt>=2){hit=i;break}}
-   if(hit==null)return{...s,msg:"서로 붙어 있는 아군 기물 3개가 없어요"};n.b=n.b.slice();for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){const y=(hit>>3)+a,x=(hit&7)+d;if(Engine.inb(y,x)&&n.b[y*8+x]&&n.b[y*8+x].c===me)n.b[y*8+x]={...n.b[y*8+x],bl:true,gd:true}}}
-  else if(k==="quantum"){const l=shuf(idx(p=>p.c===me));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{qt:true})}
+  else if(k==="ruletix"){const pool=shuf(["collapse","portal","conveyor","monster"]).slice(0,4);n.sched=[...n.sched,{at:s.n+2,data:{t:"ruletix",c:me,ch:rnd(pool)}}]}
+  else if(k==="gun3"){const fw=me==="w"?-1:1;let hit=null; // 같은 파일에서 앞(상대 쪽)부터 룩-룩-퀸이 사이 기물 없이 이어져 있어야 함
+   for(let col=0;col<8&&!hit;col++){const L=[];for(let k2=0;k2<8;k2++){const row=fw<0?k2:7-k2,q=n.b[row*8+col];if(q)L.push([row*8+col,q])}
+    for(let j=0;j+2<L.length;j++){const g=[L[j],L[j+1],L[j+2]];if(g.every(x=>x[1].c===me)&&g[0][1].t==="R"&&g[1][1].t==="R"&&g[2][1].t==="Q"){hit=g.map(x=>x[0]);break}}}
+   if(!hit)return{...s,msg:"알레킨의 총(같은 파일에 룩-룩-퀸)이 없어요"};hit.forEach(i=>setP(i,{prt:true}))}
+  else if(k==="quantum")n.eff.push({k:"quant",c:me,left:1});
   else if(k==="conveyor"){const files=[...Array(8).keys()].filter(f=>idx((p,i)=>p.c===me&&(i&7)===f).length||idx((p,i)=>p.c===you&&(i&7)===f).length);if(!files.length)return{...s,msg:"설치할 파일이 없어요"};const f=rnd(files);n.conv=[...n.conv,{file:f,dir:me==="w"?-8:8,at:s.n+2}]}
   else if(k==="dodge"){const l=shuf(idx(p=>p.c===me&&!p.bl));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{bl:true})}
   else if(k==="convertrite"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"&&!p.fan));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{fan:true})}
   else if(k==="roller")n.eff.push({k,c:me,left:3});
   else if(k==="scarecrow"){const l=shuf(idx(p=>p.c===me&&p.t!=="K"));if(!l.length)return{...s,msg:"희생할 기물이 없어요"};const sq=l[0];n.b=n.b.slice();n.b[sq]=null;n.sched=[...n.sched,{at:s.n+3,sq,data:{t:"still",c:me}}]}
-  else if(k==="descent"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};const sq=l[0];n.b=n.b.slice();n.b[sq]=null;n.sched=[...n.sched,{at:s.n+3,sq:-1,data:{t:"Q",c:me,rand:true}}]}
+  else if(k==="descent"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};const em=shuf(n.b.map((q,i)=>!q&&i!==l[0]?i:-1).filter(i=>i>=0)),land=em.length?em[0]:l[0];
+   n.b=n.b.slice();const Q0=n.b[l[0]];n.b[l[0]]=null;n.sched=[...n.sched,{at:s.n+14,sq:land,data:{t:"Q",c:me,ka:Q0.ka||null}}]}
   else if(k==="roulette"){const l=shuf(idx(p=>p.t==="Q"||p.t==="R"));if(!l.length)return{...s,msg:"대상이 없어요"};const tt=rnd(["P","N","B","R","Q"]);setP(l[0],{t:tt,ka:null,big:null,mann:null})}
   else if(k==="metal"){const l=shuf(idx(p=>p.c===me&&(p.t==="R"||p.t==="B"||p.t==="Q")&&!p.bl));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{bl:true})}
   else if(k==="counter"){const l=shuf(idx(p=>p.c===me&&p.t==="P"&&!p.fan));if(!l.length)return{...s,msg:"폰이 없어요"};setP(l[0],{fan:true})}
   else if(k==="contract"){const pw=shuf(idx(p=>p.c===me&&p.t==="P"&&!p.ctL)),ot=shuf(idx(p=>p.c===me&&p.t!=="K"&&p.t!=="P"&&!p.ctL));if(!pw.length||!ot.length)return{...s,msg:"계약할 기물이 부족해요"};const cid=Math.random();setP(pw[0],{ctL:cid});setP(ot[0],{ctL:cid})}
   else if(k==="rampart"){const ki=idx(p=>p.c===me&&p.t==="K")[0];n.block=[...n.block];for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){if(!a&&!d)continue;const y=(ki>>3)+a,x=(ki&7)+d;if(Engine.inb(y,x)&&!n.b[y*8+x])n.block.push({sq:y*8+x,until:s.n+3})}}
   else if(k==="offset"){const l=shuf(idx(p=>p.c===me&&!p.fan));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{fan:true})}
-  else if(k==="schrodinger"){const l=shuf(idx(p=>p.c===me&&p.t==="P")).slice(0,4);if(!l.length)return{...s,msg:"폰이 없어요"};l.forEach(i=>setP(i,{qt:true}))}
+  else if(k==="schrodinger"){const l=shuf(idx((p,i)=>p.c===me&&p.t==="P"&&Engine.inb((i>>3)-p.f,i&7)&&!n.b[i-p.f*8])).slice(0,4);if(!l.length)return{...s,msg:"뒷칸이 빈 폰이 없어요"};
+   n.b=n.b.slice();n.noCap=[...(n.noCap||[])];l.forEach(i=>{const id=Math.random().toString(36).slice(2,8),bk=i-n.b[i].f*8;n.b[i]={...n.b[i],qz:id};n.b[bk]={...n.b[i],h:bk};n.noCap.push(i,bk)});n.noCapBy=me}
   else if(k==="bomber"){const l=shuf(idx(p=>p.c===me&&p.t==="P"&&!p.bmb));if(!l.length)return{...s,msg:"폰이 없어요"};setP(l[0],{bmb:true})}
   else if(k==="outpost"){const ls=idx(p=>p.c===me&&p.t!=="K");if(!ls.length)return{...s,msg:"대상이 없어요"};const d=i=>me==="w"?(i>>3):7-(i>>3),best=Math.min(...ls.map(d)),cand=ls.filter(i=>d(i)===best);setP(rnd(cand),{bl:true,outp:true})}
-  else if(k==="castlex"){const ki=idx(p=>p.c===me&&p.t==="K")[0],kr=ki>>3,kc=ki&7,rs=idx(p=>p.c===me&&p.t==="R").filter(i=>{const r2=i>>3,c2=i&7;return r2===kr||c2===kc||Math.abs(r2-kr)===Math.abs(c2-kc)});
-   if(!rs.length)return{...s,msg:"일직선·대각선의 룩이 없어요"};const ri=rnd(rs);n.b=n.b.slice();const kp2=n.b[ki],rp=n.b[ri];n.b[ki]={...rp,m:true,h:ki};n.b[ri]={...kp2,m:true,h:ri}}
+  else if(k==="castlex"){const ki=idx(p=>p.c===me&&p.t==="K")[0];if(ki==null)return{...s,msg:"킹이 없어요"};const kr=ki>>3,kc=ki&7;
+   const rs=idx(p=>p.c===me&&p.t==="R").filter(i=>{const dr=(i>>3)-kr,dc=(i&7)-kc;return(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))&&Math.max(Math.abs(dr),Math.abs(dc))>=3}); // 붙어 있거나 한 칸 떨어진 룩은 안 됨
+   const ok=rs.filter(i=>{const dr=Math.sign((i>>3)-kr),dc=Math.sign((i&7)-kc),kt=(kr+2*dr)*8+kc+2*dc,rt=(kr+dr)*8+kc+dc;return!(n.b[kt]&&n.b[kt].t==="K")&&!(n.b[rt]&&n.b[rt].t==="K")});
+   if(!ok.length)return{...s,msg:"캐슬링할 수 있는 룩이 없어요"};const ri=rnd(ok),dr=Math.sign((ri>>3)-kr),dc=Math.sign((ri&7)-kc),kt=(kr+2*dr)*8+kc+2*dc,rt=(kr+dr)*8+kc+dc;
+   n.b=n.b.slice();const K0=n.b[ki],R0=n.b[ri];n.b[ki]=null;n.b[ri]=null;n.b[kt]={...K0,m:true,h:kt};n.b[rt]={...R0,m:true,h:rt}} // 킹은 룩 쪽으로 두 칸, 룩은 킹이 지나간 칸으로(그 칸 기물은 잡힘)
   else if(k==="insight"){n.b=n.b.map(q=>{if(!q)return q;if(q.c===you&&(q.bl||q.gd||q.par||q.outp||q.lo))return{...q,bl:false,gd:false,par:false,outp:false,lo:false};if(q.c===me&&(q.da>s.n||q.cu>s.n))return{...q,da:0,cu:0};return q});
    n.fz=n.fz.filter(f=>!(n.b[f.sq]&&n.b[f.sq].c===you));n.st=n.st.filter(f=>!(n.b[f.sq]&&n.b[f.sq].c===me));n.eff=n.eff.filter(e=>!((e.k==="ice"||e.k==="taunt"||e.k==="zug")&&e.c===me))}
   else if(k==="trojan"){const l=shuf(idx(p=>p.c===me&&p.t==="N"&&!p.troj));if(!l.length)return{...s,msg:"나이트가 없어요"};setP(l[0],{troj:true})}
-  else if(k==="freemove"){const AD2=[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];const l=shuf(idx(p=>p.c===me&&p.t!=="K")).slice(0,3);if(!l.length)return{...s,msg:"대상이 없어요"};n.b=n.b.slice();
-   l.forEach(i=>{const q=n.b[i];if(!q)return;const ms=AD2.map(([a,d])=>[(i>>3)+a,(i&7)+d]).filter(([y,x])=>Engine.inb(y,x)&&!n.b[y*8+x]);if(ms.length){const[y,x]=rnd(ms);n.b[y*8+x]={...q,m:true};n.b[i]=null}});n.eff.push({k:"nocapme",c:me,left:1})}
+  else if(k==="freemove"){const list=[],usedTo=new Set(),usedFrom=new Set();
+   for(const i of shuf(idx(p=>p.c===me&&p.t!=="K"))){if(list.length>=3)break;const ms=Engine.pseudo({...n,turn:me,only:null},i).filter(m=>!n.b[m.to]&&!m.sw&&!m.warp&&!m.castle&&!m.promo&&!m.ep&&m.epx==null&&!m.buy&&!usedTo.has(m.to)&&!usedFrom.has(m.to));
+    if(ms.length){const m=rnd(ms);list.push({from:i,to:m.to});usedTo.add(m.to);usedFrom.add(i)}}
+   if(!list.length)return{...s,msg:"미리 움직일 수 있는 기물이 없어요"};n.pre={c:me,list,at:s.n+2};pass=true}
   else if(k==="sacrif"){const V={P:1,N:3,B:3,R:5,Q:9};const l=shuf(idx(p=>p.c===me&&p.t!=="K"));if(!l.length)return{...s,msg:"대상이 없어요"};const vi=l[0],vv=V[n.b[vi].t]||0;
    const cheap=shuf(idx(p=>p.c===me&&p.t!=="K"&&p!==n.b[vi]).filter(i=>i!==vi&&(V[n.b[i].t]||0)<vv));n.b=n.b.slice();n.b[vi]=null;if(cheap.length)n.b[cheap[0]]={...n.b[cheap[0]],bl:true}}
   else if(k==="mann"){const l=shuf(idx(p=>(p.t==="N"||p.t==="B")&&!p.mann));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{mann:true})}
@@ -2458,15 +2488,15 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   else if(k==="invis"){const l=shuf(idx(p=>p.c===me&&p.t==="B"&&!p.hid));if(!l.length)return{...s,msg:"비숍이 없어요"};setP(l[0],{hid:true})}
   else if(k==="chimera"){const l=shuf(idx(p=>p.c===me&&(p.t==="Q"||p.t==="R")));if(!l.length)return{...s,msg:"메이저 피스가 없어요"};setP(l[0],{t:"Q",ka:["N"]})}
   else if(k==="parry"){const l=shuf(idx(p=>p.c===me&&!p.par));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{par:true})}
-  else if(k==="trolley"){const V={P:1,N:3,B:3,R:5,Q:9};const l=shuf(idx(p=>p.c===you&&p.t!=="K"));if(l.length<2)return{...s,msg:"대상이 부족해요"};const half=Math.ceil(l.length/2),g1=l.slice(0,half),g2=l.slice(half),
-   val=g=>g.reduce((a,i)=>a+(V[n.b[i].t]||0),0),dead=val(g1)<=val(g2)?g1:g2;n.b=n.b.slice();dead.forEach(i=>n.b[i]=null)}
+  else if(k==="trolley"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"));if(l.length<2)return{...s,msg:"대상이 부족해요"};
+   const a1=1+(Math.random()*3|0),a2=1+(Math.random()*3|0),g1=l.slice(0,Math.min(a1,l.length-1)),g2=l.slice(g1.length,g1.length+a2);n.trolley={c:you,g:[g1,g2]};pass=true}
   else if(k==="illusion")n.eff.push({k,c:me,left:5});
   else if(k==="squad"){const files=[...Array(8).keys()].filter(f=>idx((p,i)=>p.c===me&&p.t==="P"&&(i&7)===f).length);if(!files.length)return{...s,msg:"대상 폰이 없어요"};const f=rnd(files);n.b=n.b.map((p,i)=>p&&p.c===me&&p.t==="P"&&(i&7)===f?{...p,fan:true}:p)}
-  else if(k==="summon"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};const sq=l[0],em=shuf(n.b.map((q,i)=>!q&&i!==sq?i:-1).filter(i=>i>=0));
-   n.b=n.b.slice();n.b[sq]=null;n.sched=[...n.sched,{at:s.n+3,sq,data:{t:"Q",c:me,ka:["N"]}}];if(em.length)n.sched.push({at:s.n+3,sq:em[0],data:{t:"Q",c:me,ka:["N"]}})}
+  else if(k==="summon"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(!em.length)return{...s,msg:"빈 칸이 없어요"};
+   const id=Math.random().toString(36).slice(2,8);setP(l[0],{smq:id});n.sched=[...n.sched,{at:s.n+1,sq:em[0],data:{t:"smn",c:me,id}}]}
   else if(k==="bunker"){const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(!em.length)return{...s,msg:"빈 칸이 없어요"};const c0=em[0];n.block=[...n.block];for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){const y=(c0>>3)+a,x=(c0&7)+d;if(Engine.inb(y,x)&&!n.b[y*8+x])n.block.push({sq:y*8+x,until:s.n+3})}}
   else if(k==="vip"){const l=shuf(idx(p=>p.t==="P"));if(!l.length)return{...s,msg:"폰이 없어요"};const sq=l[0];n.sched=[...n.sched,{at:s.n+3,sq,data:{t:"Q",c:n.b[sq].c,bl:true,vip:true}}]}
-  else if(k==="lobster"){const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(!em.length)return{...s,msg:"빈 칸이 없어요"};n.sched=[...n.sched,{at:s.n+1,sq:em[0],data:{t:"B",c:me}}]}
+  else if(k==="lobster"){const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(!em.length)return{...s,msg:"빈 칸이 없어요"};n.sched=[...n.sched,{at:s.n+1,sq:em[0],data:{t:"L",c:me}}]}
   else if(k==="redcard"){const l=idx(p=>p.t!=="K");if(!l.length)return{...s,msg:"대상이 없어요"};let best=l[0];l.forEach(i=>{if((n.b[i].cc||0)>(n.b[best].cc||0))best=i});if(!(n.b[best].cc>0))return{...s,msg:"기물을 잡은 쪽이 없어요"};setP(best,{exz:n.nd||(s.n+12)})}
   else if(k==="trial"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{da:s.n+2})}
   else if(k==="spy"){const l=shuf(idx(p=>p.c===you&&p.t==="P"&&!p.spyBy)).slice(0,2);if(!l.length)return{...s,msg:"폰이 없어요"};l.forEach(i=>setP(i,{spyBy:me}))}
@@ -2479,20 +2509,24 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   else if(k==="lastdash"){const l=shuf(idx(p=>p.c===me&&p.t==="P"&&!p.dash3));if(!l.length)return{...s,msg:"폰이 없어요"};setP(l[0],{dash3:true})}
   else if(k==="threeday"){const l=shuf(idx(p=>p.c===me&&p.t==="N"&&!p.revAt));if(!l.length)return{...s,msg:"나이트가 없어요"};setP(l[0],{t:"Q",ka:["N"],revAt:s.n+6,revT:"N",revKa:null})}
   else if(k==="cub"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};setP(l[0],{t:"K2",big:true,upAt:s.n+7,upT:"Q",upKa:["N"]})}
-  else if(k==="portal"){const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(em.length<2)return{...s,msg:"빈 칸이 부족해요"};n.portal={a:em[0],b:em[1],used:false}}
+  else if(k==="portal"){const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(em.length<2)return{...s,msg:"빈 칸이 부족해요"};n.portal={a:em[0],b:em[1],at:s.n+2}}
   else if(k==="darkmagic"){const AD3=[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];const ki=idx(p=>p.c===me&&p.t==="K")[0],em=AD3.map(([a,d])=>[(ki>>3)+a,(ki&7)+d]).filter(([y,x])=>Engine.inb(y,x)&&!n.b[y*8+x]);if(!em.length)return{...s,msg:"킹 옆에 빈 칸이 없어요"};const[y,x]=rnd(em);n.b=n.b.slice();n.b[y*8+x]={t:"Q",c:me,f:me==="w"?-1:1,m:true,h:y*8+x,ka:["N"]}}
   else if(k==="collapse")n.sched=[...n.sched,{at:s.n+1,data:{t:"collapse",c:me}}];
   if(k==="zug"&&!Engine.all({...n,turn:you}).length)return{...s,msg:"상대 킹이 움직일 수 없어서 사용할 수 없어요"};
+  if(pass){n.turn=you;n.n=s.n+1;n.only=null;n.lc=lcAdd(s,me);n.log=[...s.log,"…"];n.eff=n.eff.map(e=>(e.c===me||e.c==="*")?{...e,left:e.left-1}:e).filter(e=>e.left>0)}
   if(!Engine.all(n).length)return{...s,msg:"지금 쓰면 움직일 수 없게 돼서 사용할 수 없어요"};
   n.ann={id,k,c:me,r:Math.random()};n.lastUse=`${me==="w"?"백":"흑"} 「${AUGS[id].n}」`+(k!==id?` → 「${AUGS[k].n}」`:"");
   n.msg=`${me==="w"?"백":"흑"} 「${AUGS[id].n}」`+(k!==id?` → 「${AUGS[k].n}」`:"")+" 사용!";return n},
+ trolleyPick(s,k){const T=s.trolley;if(!T)return s;const b=s.b.slice();(T.g[k]||[]).forEach(i=>{if(b[i]&&b[i].c===T.c&&b[i].t!=="K")b[i]=null});
+  return{...s,b,trolley:null,msg:`${T.c==="w"?"백":"흑"}: ${k?"오른쪽":"왼쪽"} 선로의 기물을 희생했어요`}},
  applyMove(s,mv){
   const me=s.turn,you=opp(me),p=s.b[mv.from],tgt=s.b[mv.to],A=s.aug[me].map(a=>a.id),A2=s.aug[you].map(a=>a.id),K=s.n;
   const chd=(a,b2)=>Math.max(Math.abs((a>>3)-(b2>>3)),Math.abs((a&7)-(b2&7)));
   const encG=!!(tgt&&!mv.ep&&s.aug[tgt.c].some(a=>a.id==="encourage")&&(()=>{const ki=s.b.findIndex(x=>x&&x.t==="K"&&x.c===tgt.c);return ki>=0&&chd(ki,mv.to)<=1})());
-  let t,cap=null;const blocked=!!(tgt&&!mv.ep&&(tgt.bl||encG));
+  let t,cap=null;const blocked=!!(tgt&&!mv.ep&&!mv.buy&&(tgt.bl||encG));
   const prevSnap={...s,prev:null};
-  if(mv.sw){const b=s.b.slice();b[mv.from]=tgt?{...tgt,m:true}:null;b[mv.to]={...p,m:true};t={...s,b,ep:null,last:[mv.from,mv.to],cap:null}}
+  if(mv.buy){const b=s.b.slice();b[mv.to]={...tgt,c:me,f:me==="w"?-1:1,m:true};b[mv.from]={...p,gold:(p.gold||0)-mv.buy};if(tgt.t==="K")cap=tgt;t={...s,b,ep:null,last:[mv.from,mv.to],cap}} // 상인의 매수: 킹은 그대로, 대상이 내 편으로
+  else if(mv.sw){const b=s.b.slice();b[mv.from]=tgt?{...tgt,m:true}:null;b[mv.to]={...p,m:true};t={...s,b,ep:null,last:[mv.from,mv.to],cap:null}}
   else if(mv.warp){const b=s.b.slice();b[mv.from]=null;b[mv.to]={...p,m:true};t={...s,b,ep:null,last:[mv.from,mv.to],cap:null}}
   else if(mv.epx!=null){const b=s.b.slice();cap=b[mv.epx];b[mv.epx]=null;b[mv.from]=null;b[mv.to]={...p,m:true};t={...s,b,cap,ep:null,hm:0,last:[mv.from,mv.to]}}
   else if(blocked){const b=s.b.slice();b[mv.to]={...tgt,bl:!!tgt.gd};t={...s,b,ep:null,last:[mv.from,mv.to],cap:null}}
@@ -2535,27 +2569,33 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
    if(p.rgr&&n.b[mv.to]&&!n.b[p.h]&&p.h!==mv.to){n.b[p.h]={...n.b[mv.to],rgr:false,m:true};n.b[mv.to]=null}else if(n.b[mv.to]&&n.b[mv.to].rgr)n.b[mv.to]={...n.b[mv.to],rgr:false};
    if(p.desp){if(p.desp===1){n.b[mv.to]&&(n.b[mv.to]={...n.b[mv.to],desp:2});n.only=mv.to;extra2=true}else{n.b[mv.to]=null;n.only=null}}
    if(mv.dash3m&&n.b[mv.to]&&(mv.to>>3)!==(p.f<0?0:7))n.b[mv.to]=null;
-   if(n.portal&&!n.portal.used&&(mv.to===n.portal.a||mv.to===n.portal.b)&&n.b[mv.to]){const dest=mv.to===n.portal.a?n.portal.b:n.portal.a;if(!n.b[dest]){n.b[dest]={...n.b[mv.to],m:true};n.b[mv.to]=null;n.portal={...n.portal,used:true}}}
+   if(n.portal&&(n.portal.at==null||K>=n.portal.at)&&(mv.to===n.portal.a||mv.to===n.portal.b)&&n.b[mv.to]){const dest=mv.to===n.portal.a?n.portal.b:n.portal.a;if(!n.b[dest]){n.b[dest]={...n.b[mv.to],m:true,h:dest};n.b[mv.to]=null}}
   }
-  n.lc=lcAdd(s,me);n.log=[...s.log,(p.t==="P"?(cap?FILE[mv.from&7]+"x":""):p.t+(cap?"x":""))+(blocked?"⊘":"")+sqName(mv.to)+(mv.promo?"="+mv.promo:"")];
+  n.lc=lcAdd(s,me);n.log=[...s.log,(mv.buy?"K$":p.t==="P"?(cap?FILE[mv.from&7]+"x":""):p.t+(cap?"x":""))+(blocked?"⊘":"")+sqName(mv.to)+(mv.promo?"="+mv.promo:"")];
   if(cap&&cap.t==="K"){n.over={win:me,why:"킹 포획"};n.msg="킹 포획!";n.turn=you;return n}
   n.b=n.b.map(q=>q&&q.c===me&&q.zb?(q.zb>1?{...q,zb:q.zb-1}:{...q,zb:0,t:q.t==="P"?"Q":q.t}):q);
-  // 도적: 내 턴이 끝날 때 잠복이 풀려 있으면 체포(제거)
-  if(n.b.some(q=>q&&q.c===me&&q.thf&&!q.hid))n.b=n.b.map(q=>q&&q.c===me&&q.thf&&!q.hid?null:q);
   // 회귀/삼일천하/아기곰/빙의: 예약된 시점이 되면 원래 형태로 되돌리거나 성장
   n.b=n.b.map(q=>{if(q&&q.revAt&&n.n>=q.revAt)return{...q,t:q.revT,ka:q.revKa||null,revAt:null,revT:null,revKa:null};
    if(q&&q.upAt&&n.n>=q.upAt)return{...q,t:q.upT,ka:q.upKa||null,upAt:null,upT:null,upKa:null,big:null};return q});
   // 예약 소환(이세계·뒤틀린 소환·강림·전초기지류): s.sched 처리
   if((n.sched||[]).length){n.b=n.b.slice();n.sched=n.sched.filter(e=>{if(n.n<e.at)return true;
-    if(e.data&&e.data.t==="ruletix"){const ch2=e.data.ch,c2=e.data.c,vs=opp(c2);
-     if(ch2==="truce")n.eff=[...n.eff,{k:"truce",c:"*",left:2}];else if(ch2==="frz"){const ki=n.b.findIndex(q=>q&&q.t==="K"&&q.c===vs);if(ki>=0)n.fz=[...n.fz,{sq:ki,until:n.n+2}]}
-     else n.b=n.b.map(q=>q&&q.c===c2?{...q,bl:true}:q);return false}
-    if(e.data&&e.data.t==="collapse"){for(let i=0;i<64;i++){const r2=i>>3,c2=i&7;if(r2===0||r2===7||c2===0||c2===7)n.b[i]=null}return false}
+    const crush=()=>{for(let i=0;i<64;i++){const r2=i>>3,c2=i&7;if(r2===0||r2===7||c2===0||c2===7)n.b[i]=null;else if(n.b[i]&&n.b[i].t==="P"&&r2===(n.b[i].f<0?1:6))n.b[i]={...n.b[i],t:"Q",pr:true}}n.coll=true}; // 붕괴: 가장자리 칸 제거, 이후 못 들어감
+    if(e.data&&e.data.t==="ruletix"){const ch2=e.data.ch,c2=e.data.c,em=shuf([...Array(64).keys()].filter(k2=>!n.b[k2]&&!(n.coll&&((k2>>3)%7===0||(k2&7)%7===0))));
+     if(ch2==="collapse")crush();else if(ch2==="portal"){if(em.length>=2)n.portal={a:em[0],b:em[1],at:n.n}}
+     else if(ch2==="conveyor")n.conv=[...(n.conv||[]),{file:1+(Math.random()*6|0),dir:c2==="w"?-8:8,at:n.n+1}];
+     else{const mid=em.filter(k2=>(k2>>3)>=2&&(k2>>3)<=5&&(k2&7)>=2&&(k2&7)<=5),k2=(mid.length?mid:em)[0];if(k2!=null)n.b[k2]={t:"M",c:"x",f:0,m:true,h:k2,mvd:n.n}}
+     n.msg2=`규칙 티켓: 「${{collapse:"붕괴",portal:"포탈",conveyor:"컨베이어",monster:"괴물"}[ch2]}」 규칙 적용`;return false}
+    if(e.data&&e.data.t==="collapse"){crush();return false}
+    if(e.data&&e.data.t==="smn"){const qi=n.b.findIndex(q=>q&&q.smq===e.data.id),mon=k2=>({t:"M",c:"x",f:0,m:true,h:k2,mvd:n.n});if(qi>=0)n.b[qi]=mon(qi);
+     let k2=e.sq;if(n.b[k2]){const em=[...Array(64).keys()].filter(j=>!n.b[j]).sort((a,b2)=>Math.max(Math.abs((a>>3)-(k2>>3)),Math.abs((a&7)-(k2&7)))-Math.max(Math.abs((b2>>3)-(k2>>3)),Math.abs((b2&7)-(k2&7))));k2=em.length?em[0]:-1}
+     if(k2>=0)n.b[k2]=mon(k2);return false}
     if(e.data&&e.data.t==="still"){if(e.sq!=null&&!n.b[e.sq])n.b[e.sq]={t:"N",c:e.data.c,f:e.data.c==="w"?-1:1,m:true,h:e.sq,bl:true,still:true};return false}
     let sq=e.sq;if(e.data&&e.data.rand){const em=n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0);sq=em.length?em[Math.random()*em.length|0]:-1}
     if(sq==null||sq<0)return false;
-    if(!n.b[sq])n.b[sq]={t:e.data.t,c:e.data.c,f:e.data.c==="w"?-1:1,m:true,h:sq,ka:e.data.ka||null,bl:!!e.data.bl};
-    else if(e.data.t!=="still")n.b[sq]=null; // 막혀 있으면 그 기물을 잡으며 소환(단순화: 제거)
+    const mk2=k2=>({t:e.data.t,c:e.data.c,f:e.data.c==="w"?-1:1,m:true,h:k2,ka:e.data.ka||null,bl:!!e.data.bl}),occ=n.b[sq];
+    if(!occ)n.b[sq]=mk2(sq);
+    else if(occ.c!==e.data.c&&occ.t!=="K")n.b[sq]=mk2(sq); // 상대 기물이 있으면 잡으며 소환
+    else{const em=[...Array(64).keys()].filter(j=>!n.b[j]).sort((a,b2)=>Math.max(Math.abs((a>>3)-(sq>>3)),Math.abs((a&7)-(sq&7)))-Math.max(Math.abs((b2>>3)-(sq>>3)),Math.abs((b2&7)-(sq&7))));if(em.length)n.b[em[0]]=mk2(em[0])} // 아군·킹이 있으면 가장 가까운 빈칸
     return false})}
   // 컨베이어: 설치된 파일의 기물을 한 칸씩 밀어요(최대 3회)
   if((n.conv||[]).length){n.b=n.b.slice();n.conv=n.conv.map(cv=>{if(n.n<cv.at)return cv;const col=cv.file,order=cv.dir>0?[...Array(8).keys()].reverse():[...Array(8).keys()];
@@ -2575,9 +2615,9 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   if(s.icbm&&s.icbm!==me){const u=s.icbm,qi=n.b.findIndex(q=>q&&q.t==="Q"&&q.c===me);n.icbm=null;
    if(qi>=0&&n.b.some(q=>q&&q.t==="Q"&&q.c===u)){n.b=n.b.slice();for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){const y=(qi>>3)+a,x=(qi&7)+d;if(Engine.inb(y,x))n.b[y*8+x]=null}
     if(!kk(opp(u)))return win(u,"ICBM 폭발로 킹 소멸");if(!kk(u))return win(opp(u),"ICBM 폭발로 킹 소멸")}}
-  if(n.gale&&n.n>=n.gale.at){n.gale=null;const mj=q=>q&&(q.t==="Q"||q.t==="R"),b0=n.b,nb=b0.slice();
-   b0.forEach((q,i)=>{if(!mj(q))return;let alone=true;for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){if(!a&&!d)continue;const y=(i>>3)+a,x=(i&7)+d;if(Engine.inb(y,x)&&mj(b0[y*8+x]))alone=false}if(alone)nb[i]=null});
-   n.b=nb;if(!kk(opp(me)))return win(me,"킹 소멸");if(!kk(me))return win(you,"킹 소멸")}
+  if(n.gale&&n.n>=n.gale.at){n.gale=null;const b0=n.b,nb=b0.slice();
+   b0.forEach((q,i)=>{if(!q||q.c==="x")return;let alone=true;for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){if(!a&&!d)continue;const y=(i>>3)+a,x=(i&7)+d;if(Engine.inb(y,x)&&b0[y*8+x])alone=false}if(alone)nb[i]=null});
+   n.b=nb}
   if(n.bq.length){n.b=n.b.slice();n.bq=n.bq.filter(x=>{if(n.n<x.at)return true;const q=n.b[x.sq];if(q&&q.c===x.c)n.b[x.sq]={...q,bl:true};return false})}
   if(!blocked&&A.includes("racing")&&p.t==="K"&&(mv.to>>3)===(p.f<0?0:7))return win(me,"레이싱 킹 – 반대편 도달");
   if(A.includes("dbl")){const ki=n.b.findIndex(q=>q&&q.t==="K"&&q.c===you);let c=0;
@@ -2614,9 +2654,30 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   if(s.pan===me){
    let bb=n.b.slice();
    shuf(bb.map((q,j)=>q&&q.c===you&&q.t!=="K"?j:-1).filter(j=>j>=0)).slice(0,2).forEach(j=>{const q=bb[j];if(!q)return;
-    const ms=Engine.pseudo({...n,b:bb,only:null},j).filter(m=>!bb[m.to]&&!m.promo&&!m.castle&&!m.ep);
+    const ms=Engine.pseudo({...n,b:bb,turn:you,only:null},j).filter(m=>!(bb[m.to]&&(bb[m.to].t==="K"||bb[m.to].c===you||bb[m.to].c==="x"))&&!m.promo&&!m.castle&&!m.ep&&!m.sw&&!m.warp&&!m.buy);
     if(ms.length){const m=ms[Math.random()*ms.length|0];bb[m.to]={...q,m:true};bb[j]=null}});
    n.b=bb;n.pan=null}
+  // ── 실제 증강체스 규칙들 ──
+  if(!blocked&&p.t==="T"&&(mv.jmp||0)>0&&n.b[mv.to]&&n.b[mv.to].t==="T"){extra=true;only=mv.to} // 도적: 기물을 뛰어넘으면 한 번 더
+  if(!blocked&&p.wm&&n.b[mv.to]&&n.b[mv.to].wm){n.b=n.b.slice();n.b[mv.to]={...n.b[mv.to],t:n.b[mv.to].t==="R"?"B":"R"}} // 풍차: 룩↔비숍 번갈아
+  if(!blocked&&p.qz){n.b=n.b.map((q,j)=>q&&q.qz===p.qz&&j!==mv.to?null:q);if(n.b[mv.to])n.b[mv.to]={...n.b[mv.to],qz:null}} // 중첩: 움직인 쪽으로 확정
+  if(cap&&cap.qz)n.b=n.b.map(q=>q&&q.qz===cap.qz?{...q,qz:null}:q); // 중첩: 한쪽이 잡히면 남은 쪽으로 확정
+  if(!blocked&&!cap&&!mv.sw&&!mv.warp&&!mv.buy&&s.eff.some(e=>e.k==="quant"&&e.c===me)&&n.b[mv.to]){ // 양자 역학: 무작위 도착지 한 곳과 중첩
+   const alt=shuf(Engine.pseudo(s,mv.from).filter(m=>m.to!==mv.to&&!s.b[m.to]&&!n.b[m.to]&&!m.sw&&!m.warp&&!m.promo&&!m.castle).map(m=>m.to));
+   if(alt.length){const id=Math.random().toString(36).slice(2,8);n.b=n.b.slice();n.b[mv.to]={...n.b[mv.to],qz:id};n.b[alt[0]]={...n.b[mv.to],h:alt[0]}}}
+  if(s.noCapBy===me){n.noCap=[];n.noCapBy=null} // 슈뢰딩거의 폰: 잡기 금지는 이번 턴만
+  if(s.noCapC===me)n.noCapC=null;
+  if(n.pre&&n.pre.c===you&&n.n>=n.pre.at){n.b=n.b.slice();n.pre.list.forEach(({from,to})=>{const q=n.b[from];if(q&&q.c===n.pre.c&&!n.b[to]){n.b[to]={...q,m:true,h:to};n.b[from]=null}});n.noCapC=n.pre.c;n.pre=null} // 프리 무브: 선언한 이동 실행, 그 턴은 잡기 금지
+  n.b=n.b.map(q=>q&&q.c===me&&q.mer?((q.gc||0)+1>=3?{...q,gc:0,gold:(q.gold||0)+1}:{...q,gc:(q.gc||0)+1}):q); // 상인: 3수마다 1골드
+  if(n.b.some(q=>q&&q.c==="x")){n.b=n.b.slice();n.b.forEach((q,j)=>{if(!q||q.c!=="x"||q.mvd===n.n)return; // 괴물: 매 수마다 킹처럼 한 칸, 옆에 기물이 있으면 잡아먹음
+   const ad=[];for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){if(!a&&!d)continue;const y=(j>>3)+a,x=(j&7)+d;if(!Engine.inb(y,x)||(n.coll&&(y===0||y===7||x===0||x===7)))continue;const t2=n.b[y*8+x];if(t2&&t2.c==="x")continue;ad.push(y*8+x)}
+   if(!ad.length)return;const food=ad.filter(k2=>n.b[k2]),L=food.length?food:ad,to=L[Math.random()*L.length|0];n.b[to]={...q,h:to,mvd:n.n};n.b[j]=null})}
+  {const adjE=(j,c)=>{for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){if(!a&&!d)continue;const y=(j>>3)+a,x=(j&7)+d;if(Engine.inb(y,x)&&n.b[y*8+x]&&n.b[y*8+x].c===opp(c))return true}return false};
+   n.b=n.b.map((q,j)=>q&&q.hid&&q.t!=="T"&&(q.c==="w"||q.c==="b")&&adjE(j,q.c)?{...q,hid:false}:q); // 잠복: 주변 8칸에 상대 기물이 있으면 풀림
+   if(!extra)n.b=n.b.map((q,j)=>{if(!q||q.c!==me)return q;
+    if(q.t==="T"&&j===mv.to&&!blocked)return adjE(j,me)?null:{...q,hid:true}; // 도적: 멈춘 곳 주변에 상대가 있으면 체포, 없으면 잠복
+    if(q.wtd&&(!q.hid||adjE(j,me)))return null; // 수배: 내 턴이 끝날 때 잠복이 없으면 체포
+    return q})}
   n.b=n.b.map((q,j)=>q&&j===mv.to?{...q,lm:n.n}:q);
   // 킹이 판에서 사라지면(원한·무효화 등으로 킹이 함께 소멸) 바로 게임 끝: 킹을 잃은 쪽이 패배, 둘 다 없으면 무승부
   {const wk=kk("w"),bk=kk("b");if(!wk||!bk)return wk||bk?win(wk?"w":"b","킹 소멸"):(n.over={win:null,why:"양쪽 킹 소멸 – 무승부"},n.msg="무승부",n)}
@@ -2630,7 +2691,8 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
  evalBonus:s=>{let w=0,b=0;s.b.forEach(p=>{if(p&&p.t==="K")p.c==="w"?w++:b++});return(w?0:-50000)+(b?0:50000)},
  // 얻은 증강 표시: 칩 색과 앞의 등급 글자로 등급을 바로 알 수 있게 (C·R·E·L·LU)
  info(s){const RA={COMMON:"C",RARE:"R",EPIC:"E",LEGEND:"L",LUNACY:"LU"},row=c=>s.aug[c].map(a=>{const d=AUGS[a.id],r=RA[d.r]?d.r:"COMMON";return`<span class="ag2 rk-${r}${a.used?" u":""}" data-aug="${a.id}" onclick="showAug('${a.id}')"><i class="rkt">${RA[r]}</i>${d.p?"🔹":a.used?"▫️":"🔸"}${a.wb?"하얀 상자.":""}${d.n}</span>`}).join(" ")||"-";
-  let o=`백: ${row("w")}<br>흑: ${row("b")}<br><small>🔹PASSIVE 🔸사용 가능 ▫️사용함 · 이름을 누르면 설명이 나와요</small>`;
+  const gold=c=>{const k=s.b.find(q=>q&&q.c===c&&q.mer);return k?` <b style="color:var(--gold)">💰${k.gold||0}</b>`:""};
+  let o=`백${gold("w")}: ${row("w")}<br>흑${gold("b")}: ${row("b")}<br><small>🔹PASSIVE 🔸사용 가능 ▫️사용함 · 이름을 누르면 설명이 나와요</small>`;
   // 증강 선택 기록: 그때 나온 증강 3개 중 고른 것은 굵게 (상대가 무엇을 받고 골랐는지 볼 수 있음)
   if((s.dlog||[]).length)o+=`<div class="dlg"><div class="lb">증강 선택 기록</div>${s.dlog.map(x=>`<div>${x.c==="w"?"백":"흑"} · ${x.o.map(id=>{const d=AUGS[id]||{n:id};return id===x.id?`<b onclick="showAug('${id}')">${d.n}</b>`:`<span onclick="showAug('${id}')">${d.n}</span>`}).join(" · ")}</div>`).join("")}</div>`;
   if(s.lastUse)o+=`<div class="adc" style="border-left:4px solid #8e44ad">✦ 최근 사용: <b>${s.lastUse}</b></div>`;
@@ -2700,7 +2762,7 @@ let luShown=null,annSeen=null,augSel=null;function showAnn(a){const id=AUGS[a.id
   v.insertAdjacentHTML("afterbegin",`<div class="luua"><i class="luring"></i>${pet(14,0,170,.9)}${sm}${pet(22,1.25,F*.45,1.1)}${gl}</div>`);
   v.className="show ua lu";clearTimeout(ctm);ctm=setTimeout(()=>v.className="ua lu",2700)}
  else{v.className="show ua";clearTimeout(ctm);ctm=setTimeout(()=>v.className="ua",2100)}}
-let revSeen=null,revFx=null;const PNM={P:"폰",N:"나이트",B:"비숍",R:"룩",Q:"퀸",A:"천사"};
+let revSeen=null,revFx=null;const PNM={P:"폰",N:"나이트",B:"비숍",R:"룩",Q:"퀸",A:"천사",K2:"아기곰",T:"도적",L:"랍스터",M:"괴물"};
 // 부활 알림: 상태(S.rev)로 전달되어 두 사람 모두에게 똑같이 보임
 function showRevive(rv){revFx={sq:rv.to,until:Date.now()+2000};setTimeout(()=>{if(S)render()},2100)}
 // 증강 용어 설명: 설명에 이 낱말이 있으면 밑줄로 표시하고, 증강 카드에 마우스를 올리거나 꾹 누르면 따로 창에 풀이를 보여 줌
@@ -2762,7 +2824,7 @@ function after(remote){
  if(S.ann&&S.ann.r!==annSeen){annSeen=S.ann.r;showAnn(S.ann)}
  if(S.rev&&S.rev.r!==revSeen){revSeen=S.rev.r;showRevive(S.rev)}
  if(S.shown&&S.shown.id!==seen){seen=S.shown.id;showCard(S.shown.k,S.shown.seat)}
- render();clearTimeout(aiT);
+ render();clearTimeout(aiT);if(S.trolley&&!S.over&&S.turn===S.trolley.c)setTimeout(trolleyAsk,300);
  if(net&&!remote)Online.push(S);
  if(S.over&&gid&&!recd.has(gid)){recd.add(gid);const w=S.over.win,my=net?net.seat:0;
   Online.record(gid,{mode:mode.id,opp:net?net.names[1-net.seat]:rkAi?rkAi.name:"AI "+level,res:!w?"d":S.seat[w]===my?"w":"l",why:S.over.why,online:!!net||!!rkAi,...(net&&net.kind?{kind:net.kind}:rkAi?{kind:"ranked",ranked:true,oppR:rkAi.r,vsAi:true}:{}),...(net&&net.kind==="ranked"?{ranked:true,oppR:net.rt?net.rt[net.seat?"w":"b"]:1000}:{})},net?net.seat:null);if(rkAi&&gid===rkAi.gid)try{localStorage.removeItem("rkAiPend")}catch(e){}}
@@ -2872,7 +2934,7 @@ function uciMove(s,u,md){if(!u||u.length<4)return null;const f=sqIdx(u.slice(0,2
 // AI 난이도 → 스톡피시 실력(Skill Level 0~20)과 생각하는 양
 const SFL={"쉬움":{sk:0,go:"depth 1"},"보통":{sk:8,go:"depth 8"},"어려움":{sk:20,go:"movetime 1200"}};let sfOff=false; // 스톡피시를 못 불러오면 기존 AI로 둠
 // 증강 체스: 스톡피시는 보통 체스만 알아서, 보통 체스로 말이 되는 판일 때만 물어봄 (킹이 하나씩, 끝 줄에 폰 없음, 둘 차례가 아닌 쪽 킹이 공격받지 않음, 기물 수가 보통 범위)
-function fenOk(s){const n={w:{},b:{}};let bad=false;s.b.forEach((p,i)=>{if(!p)return;const t=p.t==="A"?"Q":p.t;if(!"PNBRQK".includes(t))bad=true;n[p.c][t]=(n[p.c][t]||0)+1;if(t==="P"&&((i>>3)===0||(i>>3)===7))bad=true});
+function fenOk(s){const n={w:{},b:{}};let bad=false;s.b.forEach((p,i)=>{if(!p)return;if(p.c!=="w"&&p.c!=="b"){bad=true;return}const t=p.t==="A"?"Q":p.t;if(!"PNBRQK".includes(t))bad=true;n[p.c][t]=(n[p.c][t]||0)+1;if(t==="P"&&((i>>3)===0||(i>>3)===7))bad=true});
  return!bad&&["w","b"].every(c=>n[c].K===1&&(n[c].P||0)<=8&&Object.values(n[c]).reduce((a,b)=>a+b,0)<=16&&["N","B","R","Q"].every(t=>(n[c][t]||0)<=10))&&!Engine.inCheck(s.b,opp(s.turn))}
 // AI 수: 증강 체스면 ① 상대 킹을 잡을 수 있으면 잡음(그게 승리) ② 스톡피시가 고른 수 → 후보 5개 순서로, 증강 규칙에서도 되는 첫 수 ③ 안 되면 기존 AI
 function sfAi(){const s0=S,aug=mode.id!=="standard",L=rkAi?rkAi.sf:SFL[level]||SFL["보통"],fb=()=>{if(S===s0&&ai&&!S.over&&aiTurn()){const m=AI.choose(S,mode,rkAi?rkAi.dep:CONFIG.aiDepth[level]);if(m)play(m)}};
@@ -2938,7 +3000,18 @@ function startRkAi(o){mode=MODES.find(m=>m.id===o.mid)||STD;ai=true;$("mn").clas
 // 랭크 AI 대전 중에 나가기: 확인 후 패배로 기록
 async function rkAiQuit(){if(!(rkAi&&S&&!S.over&&gid===rkAi.gid))return true;if(!await ask("지금 나가면 패배로 처리돼요. 나갈까요?","나가기"))return false;
  S={...S,over:{win:S.seat.w===0?"b":"w",why:"나가서 패배"},msg:"나감"};sel=null;dismissed=true;after();return true}
+// 트롤리 선로 값(낮을수록 덜 아까움)
+const trolleyVal=(s,g)=>g.reduce((a,i)=>a+((CONFIG.val[(s.b[i]||{}).t]||0)),0);
+let trolleyAsking=false;
+async function trolleyAsk(){if(trolleyAsking||!S||!S.trolley||S.over)return;const T=S.trolley;
+ if(ai&&S.seat[T.c]===1){S=mode.trolleyPick(S,trolleyVal(S,T.g[0])<=trolleyVal(S,T.g[1])?0:1);return after()}
+ if(net&&S.seat[T.c]!==net.seat)return; // 상대 화면에서 고름
+ trolleyAsking=true;const lab=g=>{const o={};g.forEach(i=>{const t=(S.b[i]||{}).t;if(t)o[t]=(o[t]||0)+1});return Object.entries(o).map(([t,n])=>`${PNM[t]||t} ${n}`).join(", ")||"없음"};
+ const nb=$("askN"),nt=nb.textContent;nb.textContent="왼쪽: "+lab(T.g[0]);
+ const right=await ask(`${T.c==="w"?"백":"흑"}에게 트롤리가 옵니다! 희생할 선로를 고르세요.`,"오른쪽: "+lab(T.g[1]));nb.textContent=nt;trolleyAsking=false;
+ if(S&&S.trolley===T){S=mode.trolleyPick(S,right?1:0);after()}}
 function aiStep(){
+ if(S.trolley&&S.turn===S.trolley.c)return trolleyAsk();
  if(!ai||S.over||!aiTurn())return;
  if(mode.cards&&S.phase==="draw"){S=mode.draw(S);return after()}
  if(mode.aiUse){const u=mode.aiUse(S);if(u){S=mode.use(S,u);return after()}}
@@ -2949,6 +3022,7 @@ function aiStep(){
 // 미리 두기: AI·온라인에서 상대 차례일 때 내 말 → 칸을 눌러 두면, 내 차례가 되자마자 둠 (빨간 칸 · 빈 곳이나 오른쪽 클릭으로 취소)
 const myColor=()=>net?(S.seat.w===net.seat?"w":"b"):ai?(S.seat.w===0?"w":"b"):null;
 function clickSq(i){
+ if(S&&S.trolley&&S.turn===S.trolley.c)return; // 트롤리 선로를 먼저 골라야 함
  if(rvI!=null){rvI=null;return render()} // 지난 수 보던 중이면 지금 판으로 돌아옴
  if(!S||S.over||$("pmo").classList.contains("on"))return;
  if(lockTurn()&&(ai||net)&&myColor()){const mc=myColor(),p=S.b[i];
@@ -3212,8 +3286,15 @@ const Online=(()=>{
   // 랭크: 로그인했을 때만. 로비에서 고른 모드(표준·증강)의 랭크
   const R=$("pmeR"),m=sM||"standard",mm=MODES.find(x=>x.id===m);if(!R)return;if(!(me&&prof)){R.innerHTML="";return}
   const n=rkN(prof,m),r=(prof.rk||{})[m];R.title=(mm?mm.name.replace(/^\S+\s/,""):"")+" 랭크";
-  R.innerHTML=!n&&typeof r!=="number"?'<small>랭크 기록 없음</small>':n<PLACE?`<img class="pl" src="${EMB[0]}" alt=""><span>배치고사</span><small>${n}/${PLACE}</small>`
-   :(t=>`<img src="${t.e}" alt="${t.n} 앰블럼"><span style="color:${t.c}">${t.n}</span><small>${r}</small>`)(tierInfo(r,m))}
+  R.innerHTML=!n&&typeof r!=="number"?'<small>랭크 기록 없음</small>':n<PLACE?`<img class="pl" src="${embT(0)}" alt=""><span>배치고사</span><small>${n}/${PLACE}</small>`
+   :(t=>`<img src="${embT(EMN.indexOf(t.n))}" alt="${t.n} 앰블럼"><span style="color:${t.c}">${t.n}</span><small>${r}</small>`)(tierInfo(r,m))}
+ // 앰블럼 그림 바탕(#2a2925)을 투명하게 만든 판(처음 한 번 만들고 저장). 그림 가장자리에서 이어진 바탕색만 지워서 앰블럼 안쪽의 어두운 부분은 그대로. 만들기 전에는 원래 그림
+ const EMBT={};function embT(i){if(i<0)i=0;if(EMBT[i])return EMBT[i];if(EMBT[i]===0)return EMB[i];EMBT[i]=0;const im=new Image();
+  im.onload=()=>{try{const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(im,0,0);
+   const d=x.getImageData(0,0,W,H),a=d.data,seen=new Uint8Array(W*H),st=[],near=k=>Math.abs(a[k*4]-42)+Math.abs(a[k*4+1]-41)+Math.abs(a[k*4+2]-37)<=24;
+   for(let X=0;X<W;X++)st.push(X,(H-1)*W+X);for(let Y=0;Y<H;Y++)st.push(Y*W,Y*W+W-1);
+   while(st.length){const k=st.pop();if(seen[k])continue;seen[k]=1;if(!near(k))continue;a[k*4+3]=0;const X=k%W;if(X>0)st.push(k-1);if(X<W-1)st.push(k+1);if(k>=W)st.push(k-W);if(k+W<W*H)st.push(k+W)}
+   x.putImageData(d,0,0);EMBT[i]=c.toDataURL("image/png");meDraw()}catch(e){}};im.src=EMB[i];return EMB[i]}
  let pfEdit=false;
  function profile(){pfEdit=false;pfDraw();ov("pfo",true)}
  function pfDraw(){const B=$("pfB"),lg=!!(me&&prof);
