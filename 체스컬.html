@@ -75,7 +75,7 @@ body.ingame .nav>*:not(#gear):not(.sp){display:none!important}
 .m2::after{content:"";width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.16);position:absolute}
 .m2.x::after{width:92%;height:92%;background:none;border:6cqw solid transparent;border-width:.9cqw;box-shadow:inset 0 0 0 1cqw rgba(0,0,0,.18);border-radius:50%}
 .q:hover.m2::after{background:rgba(0,0,0,.26)}
-.q.road{background-image:repeating-linear-gradient(45deg,#ffd23f 0 4px,transparent 4px 12px),linear-gradient(#4a4e57,#4a4e57);background-size:100% 12%,100% 100%;background-position:center;background-repeat:no-repeat}/* 고속도로 */
+.q.czq{isolation:isolate}.cz{position:absolute;inset:0;z-index:-1;pointer-events:none}.cz svg{width:100%;height:100%;display:block}.cz.wait{opacity:.45}.q:is(.lm,.s,.ck,.pre,.psel,.atk,.fzn) .cz{opacity:.55}/* 특수 칸(고속도로·포탈·엄폐물·컨베이어·붕괴): 판 스킨의 배경 위, 기물 아래 */
 .bdg{position:absolute;left:2px;bottom:1px;font-size:11px;line-height:1;font-style:normal;pointer-events:none}.fzn{box-shadow:inset 0 0 0 3px rgba(80,170,255,.85)}
 .co{position:absolute;font-size:max(9px,1.6cqw);line-height:1;font-weight:700;font-style:normal;font-family:var(--f-body)}.cf{right:3px;bottom:2px}.cr{left:3px;top:3px}
 .l .co{color:var(--dk)}.d .co{color:var(--lt)}
@@ -3124,6 +3124,18 @@ function askPromo(ms){const box=$("pm");box.innerHTML="";
  $("pmo").classList.add("on")}
 function posGear(){}
 window.addEventListener("resize",posGear);window.addEventListener("scroll",posGear,true);
+// 특수 칸 그림: [이름, svg]. 아직 작동 전(포탈·컨베이어 설치 중)이면 흐리게
+const ring=(a,b)=>`<circle cx="20" cy="20" r="17" fill="#fff" fill-opacity=".55"/><circle cx="20" cy="20" r="17" fill="${a}" fill-opacity=".45"/><circle cx="20" cy="20" r="16" fill="none" stroke="${a}" stroke-width="4"/><path d="M20 9a11 11 0 0111 11M20 31A11 11 0 019 20" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`,
+ CZ={road:["고속도로",'<path d="M0 0h40v40H0z" fill="#8d929c"/><path d="M17.5 2h5v9h-5zM17.5 15.5h5v9h-5zM17.5 29h5v9h-5z" fill="#ffe680"/>'],
+ coll:["붕괴한 칸",'<path d="M0 0h40v40H0z" fill="#17131c"/><path d="M4 0l7 12-6 9 9 8-3 11M28 0l-4 10 9 8-5 10 8 12M11 12l13-2M14 29l14-1" fill="none" stroke="#7b5a8c" stroke-width="2"/>'],
+ conv:["컨베이어",'<path d="M0 0h40v40H0z" fill="#a8adb6"/><path d="M0 0h4v40H0zM36 0h4v40h-4z" fill="#5b616b"/><path d="M9 14l11-9 11 9M9 26l11-9 11 9M9 38l11-9 11 9" fill="none" stroke="#f29a00" stroke-width="4"/>'],
+ block:["엄폐물",'<path d="M1 1h38v38H1z" fill="#8a8f98" stroke="#3b4048" stroke-width="2"/><path d="M1 14h38M1 27h38M14 1v13M28 1v13M8 14v13M21 14v13M33 14v13M14 27v12M28 27v12" stroke="#3b4048" stroke-width="2"/>'],
+ pa:["포탈",ring("#39b6ff","#b5e6ff")],pb:["포탈",ring("#ff9a2e","#ffe0b0")]};
+function cellFx(V,i){const n=V.n||0,r=i>>3,c=i&7,L=[],add=(k,o={})=>L.push([k,o]),pt=V.portal,cv=(V.conv||[]).find(x=>x.file===c);
+ const R=V.road||[];if(R.includes(i))add("road",{rot:(c>0&&R.includes(i-1))||(c<7&&R.includes(i+1))?90:0});if(cv)add("conv",{wait:!cv.n2&&n+1<cv.at,rot:(cv.dir<0)===flip?180:0});const cs=(V.sched||[]).some(e=>e.data&&e.data.t==="collapse");if((V.coll||cs)&&(r%7===0||c%7===0))add("coll",{wait:!V.coll});
+ const bl=(V.block||[]).filter(x=>x.sq===i&&x.until>n);if(bl.length)add("block",{left:Math.max(...bl.map(x=>x.until))-n});
+ if(pt&&(pt.a===i||pt.b===i))add(pt.a===i?"pa":"pb",{wait:pt.at!=null&&n<pt.at});
+ return{html:L.map(([k,o])=>`<i class="cz${o.wait?" wait":""}"${o.rot?` style="transform:rotate(${o.rot}deg)"`:""}><svg viewBox="0 0 40 40">${CZ[k][1]}</svg></i>`).join(""),tip:L.map(([k,o])=>CZ[k][0]+(o.wait?(k==="coll"?" (곧 무너짐)":" (설치 중)"):o.left?` (남은 ${o.left}수)`:"")).join(" · ")}}
 function render(){
  posGear();setTimeout(()=>{try{crPieceFx()}catch(e){}},0);
  const el=$("bd");el.innerHTML="";const V=rvI!=null&&rvH[rvI]?rvH[rvI]:S; // V: 보드에 그릴 상태 (지난 수 보기 중이면 그때 판)
@@ -3141,7 +3153,7 @@ function render(){
   if(V.over&&p.t==="K"){const wn=V.over.win,e=document.createElement("i");e.className="kres "+(!wn?"d":p.c===wn?"w":"l");e.textContent=!wn?"½":p.c===wn?"♛":"✕";d.appendChild(e)}
   if(atk.includes(i))d.classList.add("atk");
    const sp=document.createElement("span");sp.className=(p.c==="w"?"pw":"pb")+(!ai&&!net&&S.seat[p.c]===1?" o2":"");const ill=illSees(V,p.c);sp.innerHTML=ill?pcSvg("Q",p.c):pieceSvg(p);if(p.an&&!ill)sp.classList.add("ang");if(revFx&&revFx.sq===i&&revFx.until>Date.now()){d.classList.add("rvq");d.insertAdjacentHTML("beforeend",'<i class="halo bk"></i><i class="halo fr"></i>')};d.appendChild(sp);const mk=augMarks(p,i);if(mk.html){const e=document.createElement("span");e.className="amk"+(!ai&&!net&&S.seat[p.c]===1?" rot":"");e.innerHTML=mk.html;d.appendChild(e);d.title=mk.tip}}
-  if(V.fz&&V.fz.some(f=>f.sq===i&&f.until>V.n))d.classList.add("fzn");if((V.road||[]).includes(i))d.classList.add("road");
+  if(V.fz&&V.fz.some(f=>f.sq===i&&f.until>V.n))d.classList.add("fzn");const cz=cellFx(V,i);if(cz.html){d.classList.add("czq");d.insertAdjacentHTML("afterbegin",cz.html);d.title=[d.title,cz.tip].filter(Boolean).join(" · ")}
   if(mode.coords){if(k>>3===7){const e=document.createElement("i");e.className="co cf";e.textContent=FILE[c];d.appendChild(e)}
    if(!(k&7)){const e=document.createElement("i");e.className="co cr";e.textContent=8-r;d.appendChild(e)}}
   d.onclick=()=>clickSq(i);el.appendChild(d);
