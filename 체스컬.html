@@ -1770,7 +1770,7 @@ function crReveal(box,done){const o=document.createElement("div");o.id="crrv2";c
 // 기물 효과: 이동 = 출발→도착 굵은 수정 빛줄기 + 반짝이 + 도착 칸 마름모 물결 / 사망 = 잡힌 말이 금이 가며 실제 조각으로 부서져 튐 / 승급 = 큰 빛기둥 + 수정 폭발
 let crPrev=null;
 function crBreakPiece(lay,p,q){const R=Math.random,cx=q.width/2,cy=q.height*.5,n=9,per=[];for(let i=0;i<n;i++){const a=(i+R()*.6)/n*Math.PI*2,r=q.width*.75;per.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}
- const pal=p.c==="w"?["#ffffff","#a888f0","#d8c8ff"]:["#f0c8ff","#4a1090","#b070ff"],svg=pcSvg(p.an?"A":p.t,p.c,CR_ID);
+ const pal=p.c==="w"?["#ffffff","#a888f0","#d8c8ff"]:["#f0c8ff","#4a1090","#b070ff"],svg=pcSvg(look(p),p.c,CR_ID);
  per.forEach((p0,i)=>{const p1=per[(i+1)%n],mx=(p0[0]+p1[0])/2,my=(p0[1]+p1[1])/2,a=Math.atan2(my-cy,mx-cx)+(R()-.5)*.6,d=q.width*(1.6+R()*1.4),t=.75+R()*.4;
   lay.insertAdjacentHTML("beforeend",`<div class="crpp ${p.c==="w"?"pw":"pb"}" style="left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;font-size:${q.width*.72}px;--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d|0}px;--r:${(R()-.5)*540|0}deg;--t:${t.toFixed(2)}s;transform-origin:${mx|0}px ${my|0}px;clip-path:polygon(${cx}px ${cy}px,${p0[0]|0}px ${p0[1]|0}px,${p1[0]|0}px ${p1[1]|0}px)">${svg}</div>`)});
  lay.insertAdjacentHTML("beforeend",`<i class="crhit" style="left:${q.left+q.width/2}px;top:${q.top+q.height/2}px;--s:${q.width*2.6|0}px"></i>`);
@@ -1839,6 +1839,23 @@ function luReveal(box,done){if(typeof crOn==="function"&&crOn())return crReveal(
  setTimeout(()=>{box.classList.remove("luwait");o.remove();done&&done()},4050)}
 
 
+// 증강으로 변신한 기물의 그림 이름(PS의 키). 종류가 바뀌면(승급·룰렛 등) 저절로 새 종류의 그림으로 돌아감. lk = 퀸+나이트 계열의 정체
+function look(p){const t=p.t,kn=(p.ka||[]).includes("N");if(p.an)return"A";
+ if(t==="K")return p.mer?"MER":kn?"RKN":t;
+ if(t==="Q")return p.lk||(kn?"AMZ":t);
+ if(t==="P")return p.bmb?"BOM":p.gd?"GUA":p.sq?"SQU":p.brl?"BER":p.gh?"GHO":t;
+ if((t==="N"||t==="B")&&p.mann)return"MAN";
+ if(t==="N")return p.ckr?"CHK":p.still?"SCR":t;
+ if(p.wm)return t==="R"?"WR":t==="B"?"WB":t;
+ if(t==="R")return p.big?(p.bru?"BRU":"BR"):p.her?"HER":kn?"PRN":t;
+ if(t==="B")return p.big?"BB":p.alf?"ALF":kn?"UNI":t;
+ return t}
+// 원래 기물 위에 덧그리는 것: 광신도(불꽃), 메탈(가호가 남아 있는 동안 강철판)
+const FIRE='<path d="M3 41c0-8 4.5-9 3.500-15.500C11 29 12.500 34 11 41zM42 41c0-8-4.500-9-3.500-15.500C34 29 32.500 34 34 41zM17 8c0-4 4-4.500 4-8 4.500 2 7 5 7 8z" fill="#ff7a2a" stroke="#8a1c00" stroke-width="1"/>',
+ STEEL='<path d="M13 23h19v10H13z" fill="#a9b8c6" stroke="#33414d" stroke-width="1.2"/><path d="M15.500 31l6-6M20.500 31l6-6" stroke="#e8f0f6" stroke-width="1.200"/><g fill="#33414d"><circle cx="15" cy="25" r="1"/><circle cx="30" cy="25" r="1"/><circle cx="15" cy="31" r="1"/><circle cx="30" cy="31" r="1"/></g>';
+const pieceSvg=p=>pcSvg(look(p),p.c).replace("</svg>",(p.met&&p.bl?STEEL:"")+(p.zeal?FIRE:"")+"</svg>");
+// 환각: 쓴 쪽의 상대가 볼 때만 전부 퀸으로 (온라인=상대 화면, AI 대결=AI가 썼을 때, 한 기기 2인=상대 차례 동안)
+const illSees=(s,c)=>(s.eff||[]).some(e=>e.k==="illusion"&&e.c===c)&&(net?s.seat[c]!==net.seat:ai?s.seat[c]===1:s.turn!==c);
 // 증강 대상 표식: 기물에 걸린 증강 효과를 칸 오른쪽 위에 작은 아이콘으로 표시 (최대 3개, 넘치면 +n)
 const AMK={
  bl:["가호","#e8b13a",'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>'],
@@ -1901,6 +1918,32 @@ PB='<path d="M10 39h25v-3q-12.5-4-25 0z"/>',PS={P:'<circle cx="22.5" cy="14" r="
  T:'<path d="M22.5 5c-5.5 0-9 4-9 9.5 0 3 1.4 5.4 3.4 7L15 34h15l-1.9-12.5c2-1.6 3.4-4 3.4-7C31.5 9 28 5 22.5 5z"/><path d="M15.5 14.5h14l-1.2 3.2h-11.6z" fill="#D" stroke="none"/><circle cx="19.6" cy="16" r="1.2" fill="#S" stroke="none"/><circle cx="25.4" cy="16" r="1.2" fill="#S" stroke="none"/><path d="M13 34h19v3h-19z"/>'+PB, // 도적: 복면 쓴 얼굴
  L:'<path d="M14 9c-3 2-3 6 0 8l3-2c-1.5-1-1.5-3 0-4zM31 9c3 2 3 6 0 8l-3-2c1.5-1 1.5-3 0-4z"/><path d="M17 15h11l2 6-2 6 3 7h-17l3-7-2-6z"/><circle cx="20.5" cy="18.5" r="1.1" fill="#D" stroke="none"/><circle cx="24.5" cy="18.5" r="1.1" fill="#D" stroke="none"/><path d="M18.5 23.5h8M18 27h9" stroke="#D" fill="none" stroke-width=".9"/>'+PB, // 랍스터: 집게 두 개
  M:'<path d="M12 8l5 6M33 8l-5 6" stroke-width="2.2"/><path d="M22.5 11c-7 0-11 5-11 11 0 4 1.5 7 3.5 9l-1.5 5h18l-1.5-5c2-2 3.5-5 3.5-9 0-6-4-11-11-11z"/><circle cx="18.5" cy="20" r="2" fill="#D" stroke="none"/><circle cx="26.5" cy="20" r="2" fill="#D" stroke="none"/><path d="M17 27l2 2 2-2 1.5 2 1.5-2 2 2 2-2" fill="none" stroke="#D" stroke-width="1"/>'+PB, // 괴물(중립)
+ BR:'<path d="M8 8h6v4h4V8h9v4h4V8h6v10l-3 3v12H11V21l-3-3z"/><path d="M8 33h29v3H8z"/><path d="M19.5 33v-6a3 3 0 016 0v6z" fill="#D" stroke="none"/><path d="M12 21h21" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/><path d="M6 40.5h33V36H6z"/>', // 거대한 룩
+ BB:'<circle cx="22.5" cy="5.5" r="3"/><path d="M22.5 8.5c-9 4-13 12-9 20h18c4-8 0-16-9-20z"/><path d="M11 28.5h23v4H11z"/><path d="M14 32.5h17l3 3.5H11z"/><path d="M22.5 14v10M18 18h9" fill="none" stroke="#D" stroke-width="2" stroke-linecap="round"/><path d="M6 40.5h33V36H6z"/>', // 거대한 비숍
+ BRU:'<path d="M17 18h11v14H17z" fill="#D"/><path d="M12.5 17c0-13 20-13 20 0v15l-6.5-2.5V20h-2v-2.5h-3V20h-2v9.5L12.5 32z"/><path d="M9 15.5C7-1.5 38-1.5 36 15.5l-4 .5C31 5 14 5 13 16z" fill="#c8323c"/><path d="M12 31.5h21l2 4.5H10z"/>'+PB, // 브루투스(로마 투구)
+ PRN:'<path d="M14 16c-4 8-3 14-6 19h29c-3-5-2-11-6-19z"/><circle cx="22.5" cy="20" r="7.2"/><path d="M14.5 15l.5-9 4 4.5 3.5-7 3.5 7 4-4.5.5 9z"/><circle cx="19.8" cy="20" r="1.1" fill="#D" stroke="none"/><circle cx="25.2" cy="20" r="1.1" fill="#D" stroke="none"/><path d="M20.5 23.5q2 1.8 4 0" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 프린세스
+ HER:'<path d="M12 4h3v32h-3z"/><path d="M15 6h22l-5.5 6.5L37 19H15z"/><path d="M19 10.5h9M19 14.5h9" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/><path d="M8.5 33h10v3h-10z"/>'+PB, // 전령(깃발)
+ WR:'<path d="M18 17h9l4 19H14z"/><path d="M20.5 36v-5a2 2 0 014 0v5z" fill="#D" stroke="none"/><path d="M20.5 1.5h4V27h-4z"/><path d="M9.75 12.25h25.5v4H9.75z"/><circle cx="22.5" cy="14.25" r="2" fill="#D" stroke="none"/>'+PB, // 풍차: 룩 행마
+ WB:'<path d="M18 17h9l4 19H14z"/><path d="M20.5 36v-5a2 2 0 014 0v5z" fill="#D" stroke="none"/><g transform="rotate(45 22.5 14.25)"><path d="M20.5 1.5h4V27h-4z"/><path d="M9.75 12.25h25.5v4H9.75z"/></g><circle cx="22.5" cy="14.25" r="2" fill="#D" stroke="none"/>'+PB, // 풍차: 비숍 행마
+ UNI:'<path d="M17.5 10L6.5 1.5 13 13.5z"/><path d="M31 36v-14c0-9-5-14-11-14l-2-3-2 4c-4 3-7 9-7 13l2 2c3-1 5-2 7-3-2 5-5 8-4 15z"/><circle cx="16" cy="13" r="1.2" fill="#D" stroke="none"/><path d="M27 13c2 3 2.5 7 2 11M23.5 11c2 3 2.5 6 2 9" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 유니콘
+ ALF:'<path d="M14 11C4 8 2 15 4 21c1.5 5 7 6 10 3z"/><path d="M31 11c10-3 12 4 10 10-1.5 5-7 6-10 3z"/><path d="M22.5 7c-6.5 0-10.5 4-10.5 10 0 5 3 8 6.5 9v10h8V26c3.5-1 6.5-4 6.5-9 0-6-4-10-10.5-10z"/><circle cx="18" cy="17" r="1.3" fill="#D" stroke="none"/><circle cx="27" cy="17" r="1.3" fill="#D" stroke="none"/><path d="M19.5 28h6M19.5 31.5h6" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 알필(코끼리)
+ GOL:'<path d="M16 4h13v10H16z"/><circle cx="19.5" cy="9" r="1.5" fill="#D" stroke="none"/><circle cx="25.5" cy="9" r="1.5" fill="#D" stroke="none"/><path d="M8 15h29v10h-5v11h-7v-8h-5v8h-7V25H8z"/><path d="M17 20h11M22.5 15v5" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 거신병
+ CHI:'<path d="M15 9C8 8 7 3 10 .8c0 4 3.5 5 8 6zM30 9c7-1 8-6 5-8.2 0 4-3.5 5-8 6z"/><path d="M22.5 5.5l4 3 5-1 1 5 4 3-2 5 2 5-4 3-1 5-5-1-4 3-4-3-5 1-1-5-4-3 2-5-2-5 4-3 1-5 5 1z"/><circle cx="22.5" cy="20.5" r="8"/><circle cx="19" cy="19" r="1.3" fill="#D" stroke="none"/><circle cx="26" cy="19" r="1.3" fill="#D" stroke="none"/><path d="M20.5 22.5h4l-2 2.2z" fill="#D" stroke="none"/><path d="M22.5 24.5v1.5M19.5 26.5q3 1.5 6 0" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 키메라
+ WIZ:'<path d="M15 23h15c0 6-3 12-7.5 13.5C18 35 15 29 15 23z"/><path d="M25 1.5L32 20H13z"/><path d="M8.5 20h28l-3 4h-22z"/><circle cx="19.5" cy="26.5" r="1.1" fill="#D" stroke="none"/><circle cx="25.5" cy="26.5" r="1.1" fill="#D" stroke="none"/><path d="M22.5 9l1.2 2.8 3 .3-2.3 2 .7 3-2.6-1.6-2.6 1.6.7-3-2.3-2 3-.3z" fill="#D" stroke="none"/>'+PB, // 마법사
+ DEM:'<path d="M14 17L3 8l2 20 10 2zM31 17l11-9-2 20-10 2z"/><path d="M14 9l-2.5-7.5L19 6h7l7.5-4.5L31 9c3 5 2 10-1 13l3 14H12l3-14c-3-3-4-8-1-13z"/><path d="M17 12l4 2M28 12l-4 2" fill="none" stroke="#D" stroke-width="1.6" stroke-linecap="round"/><circle cx="19.3" cy="15.5" r="1.3" fill="#D" stroke="none"/><circle cx="25.7" cy="15.5" r="1.3" fill="#D" stroke="none"/><path d="M18 20l1.5 2 1.5-2 1.5 2 1.5-2 1.5 2 1.5-2" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 괴물(내 편)
+ AMZ:'<path d="M13 11L10.5 3l5 4L18 1l4.5 5.5L27 1l2.5 6 5-4L32 11z"/><g transform="translate(4.5 8) scale(.8)"><path d="M31 36v-14c0-9-5-14-11-14l-2-3-2 4c-4 3-7 9-7 13l2 2c3-1 5-2 7-3-2 5-5 8-4 15z"/><circle cx="16" cy="13" r="1.2" fill="#D" stroke="none"/></g>'+PB, // 아마존(퀸+나이트)
+ RKN:'<path d="M21 .8h3v2.5h3v3h-3V11h-3V6.3h-3v-3h3z"/><g transform="translate(4.5 8) scale(.8)"><path d="M31 36v-14c0-9-5-14-11-14l-2-3-2 4c-4 3-7 9-7 13l2 2c3-1 5-2 7-3-2 5-5 8-4 15z"/><circle cx="16" cy="13" r="1.2" fill="#D" stroke="none"/></g>'+PB, // 로열 나이트(킹)
+ BEAR:'<path d="M9 28h27l2.5 8h-32z"/><circle cx="11.5" cy="9.5" r="5"/><circle cx="33.5" cy="9.5" r="5"/><circle cx="22.5" cy="18" r="12.5"/><path d="M14.5 12l5 2.5M30.5 12l-5 2.5" fill="none" stroke="#D" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="16.5" r="1.6" fill="#D" stroke="none"/><circle cx="27" cy="16.5" r="1.6" fill="#D" stroke="none"/><circle cx="22.5" cy="20.5" r="2" fill="#D" stroke="none"/><path d="M16.5 24h12M19 24l1 2.5 1-2.5M24 24l1 2.5 1-2.5" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 곰
+ VIP:'<path d="M14 33l2-5h13l2 5 1 3H13z"/><path d="M15.5 14h14v6c0 5-3 7-7 7s-7-2-7-7z"/><path d="M15 1.5h15V12H15z"/><path d="M10 11.5h25v3H10z"/><path d="M22.5 29.5l-7-3.5v7zM22.5 29.5l7-3.5v7z"/><circle cx="19.5" cy="18.5" r="1.2" fill="#D" stroke="none"/><circle cx="25.7" cy="18.5" r="2.4" fill="none" stroke="#D" stroke-width="1"/><path d="M19.5 23h6" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 귀빈
+ CHK:'<path d="M8 27v7c0 6.5 29 6.5 29 0v-7z"/><ellipse cx="22.5" cy="27" rx="14.5" ry="5"/><path d="M8 17v7c0 6.5 29 6.5 29 0v-7z"/><ellipse cx="22.5" cy="17" rx="14.5" ry="5"/><ellipse cx="22.5" cy="17" rx="8.5" ry="2.7" fill="none" stroke="#D" stroke-width="1"/>', // 체커
+ SCR:'<path d="M21 24h3v14h-3z"/><path d="M4.5 17.5h36v4h-36z"/><path d="M14.5 17h16l-2 14-3-2-3 3-3-3-3 2z"/><circle cx="22.5" cy="12" r="5.5"/><path d="M12 8.5h21l-5.5-1.5L26 1.5h-7L17.5 7z"/><path d="M19 11l2 2M21 11l-2 2M24 11l2 2M26 11l-2 2M20.5 15.5h4" fill="none" stroke="#D" stroke-width="1" stroke-linecap="round"/>'+PB, // 허수아비
+ MAN:PB+'<circle cx="22.5" cy="10.5" r="6"/><path d="M15 9.5C15 2 30 2 30 9.5z"/><path d="M13 18h19v8c0 6-4.5 9.5-9.5 11C17.5 35.5 13 32 13 26z"/><path d="M22.5 21v12M17 25.5h11" fill="none" stroke="#D" stroke-width="1.8" stroke-linecap="round"/>', // 만
+ MER:'<path d="M21 .8h3v2.5h3v3h-3V10h-3V6.3h-3v-3h3z"/><path d="M16.5 10h12l-2.5 5.5C33 19 37 25 37 31c0 6-5 9-14.5 9S8 37 8 31c0-6 4-12 11-15.5z"/><path d="M18.5 15.5h8" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/><path d="M26.5 23.5c-4.5-2.8-8-.5-7 2 1 2.3 6.5 1.5 7 4.3.4 3-4.5 4-7.8 1.5M22.5 20.5v14" fill="none" stroke="#D" stroke-width="1.7" stroke-linecap="round"/>', // 상인(킹)
+ SQU:'<g transform="translate(-4.5 0)"><circle cx="22.5" cy="14" r="5.5"/><path d="M18 21h9l3 13h-15z"/></g><path d="M34 5l2 3.5V25h-4V8.5z"/><path d="M29.5 25h9v2.5h-9z"/><path d="M32.8 27.5h2.4V34h-2.4z"/>'+PB, // 종자(칼)
+ GUA:'<path d="M16 24h13l3 12H13z"/><path d="M16 14h13v5c0 4-3 6-6.5 6S16 23 16 19z"/><path d="M14 15.5C13 .5 32 .5 31 15.5z"/><circle cx="20" cy="18.5" r="1.1" fill="#D" stroke="none"/><circle cx="25" cy="18.5" r="1.1" fill="#D" stroke="none"/><path d="M15 31h15M22.5 27v9" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>'+PB, // 근위병
+ BER:'<path d="M22.5 6l7.5 7.5-7.5 7.5-7.5-7.5z"/><path d="M18 21h9l3 13h-15z"/><path d="M11.5 17l-7-7m0 6v-6h6M33.5 17l7-7m0 6v-6h-6" fill="none" stroke-width="2.2"/>'+PB, // 베롤리나 폰
+ GHO:'<path d="M11 40V19C11 3 34 3 34 19v21l-3.8-3.5L26.4 40l-3.9-3.5L18.6 40l-3.8-3.5z"/><circle cx="18.5" cy="18" r="2.2" fill="#D" stroke="none"/><circle cx="26.5" cy="18" r="2.2" fill="#D" stroke="none"/><ellipse cx="22.5" cy="25" rx="2" ry="2.8" fill="#D" stroke="none"/>', // 고스트
+ BOM:'<path d="M22.5 12c0-6 4-8 8-7" fill="none" stroke-width="2"/><path d="M31 .8l1.2 2.8 3-.6-1.8 2.5 1.8 2.5-3-.6L31 10.2l-1.2-2.8-3 .6 1.8-2.5L26.8 3l3 .6z" fill="#ff8a1f" stroke="#a83200" stroke-width=".8"/><path d="M18.5 11.5h8v5h-8z"/><circle cx="22.5" cy="27" r="12.5"/><path d="M15.5 22l5 2.5M29.5 22l-5 2.5" fill="none" stroke="#D" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="26.5" r="1.6" fill="#D" stroke="none"/><circle cx="26.5" cy="26.5" r="1.6" fill="#D" stroke="none"/><path d="M18.5 32.5q4-2.5 8 0" fill="none" stroke="#D" stroke-width="1.2" stroke-linecap="round"/>', // 자폭병(폭탄)
  K2:'<circle cx="14.5" cy="11.5" r="4"/><circle cx="30.5" cy="11.5" r="4"/><circle cx="22.5" cy="18" r="9"/><circle cx="19" cy="16" r="1.3" fill="#D" stroke="none"/><circle cx="26" cy="16" r="1.3" fill="#D" stroke="none"/><path d="M19.5 21.5q3 2.6 6 0" fill="none" stroke="#D"/><circle cx="22.5" cy="20.4" r="1.4" fill="#D" stroke="none"/><path d="M15 27.5h15l2 8.5h-19z"/>'+PB, // 아기곰(아기곰 증강): 둥근 귀가 달린 곰 얼굴
  K:'<path d="M21 3h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/><path d="M22.5 13c-5 0-7 4-6 8-5-2-9 1-8 5 1 3 4 5 5 7h18c1-2 4-4 5-7 1-4-3-7-8-5 1-4-1-8-6-8z"/><path d="M13 33h19v3h-19z"/>'+PB},
 pcSvg=(t,c,sk)=>{const k=sk||pcNet(c)||SKIN.pc, /* 온라인 대전: 각 색은 그 사람이 낀 말 스킨 */w=c==="w",M=PCM[k]||PCM.classic;return`<svg class="pc${M.cls}" viewBox="0 0 45 45"><g${M.f?' filter="url(#ngl)"':""} fill="${w?M.fw:M.fb}" stroke="${w?M.sw:M.sb}" stroke-width="${M.sw2||1.5}" stroke-linejoin="round">${((M.ps&&M.ps[t])||PS[t]||PS.P).replace(/#D/g,w?M.dw:M.db).replace(/#C/g,w?M.cw:M.cb).replace(/#S/g,w?M.fw:M.fb).replace(/#E/g,w?M.ew:M.eb)}</g>${M.sh2&&M.ps[t]?`<g fill="url(#dsh)" stroke="none">${M.ps[t].replace(/#D/g,"none")}</g>`:""}${M.sh?`<g fill="url(#gsh)" stroke="none">${(PS[t]||PS.P).replace(/#D/g,"none")}</g>`:""}</svg>`},FILE="abcdefgh",sqName=i=>FILE[i&7]+(8-(i>>3));
@@ -2331,14 +2374,14 @@ const OPEN={
  guardsman(n,c){n.b=n.b.map((p,i)=>p&&p.c===c&&p.t==="P"&&(i&7)===4?{...p,bl:true,gd:true}:p)},
  knightmate(n,c){n.b=n.b.map(p=>{if(!p||p.c!==c)return p;if(p.t==="K")return{...p,ka:[...(p.ka||[]),"N"]};if(p.t==="N")return{...p,mann:true};return p})},
  berolina(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="P"?{...p,brl:true}:p)},
- fanmass(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="P"?{...p,fan:true}:p)},
- alfil(n,c){const row=c==="w"?6:1,b=n.b.slice();[2,5].forEach(f=>{const i=row*8+f;if(!b[i])b[i]={t:"B",c,f:c==="w"?-1:1,m:true,h:i,alf:true}});n.b=b},
+ fanmass(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="P"?{...p,fan:true,zeal:true}:p)},
+ alfil(n,c){const row=c==="w"?5:2,b=n.b.slice();[0,7].forEach(f=>{const i=row*8+f;if(!b[i])b[i]={t:"B",c,f:c==="w"?-1:1,m:true,h:i,alf:true}});n.b=b},
  qknight(n,c){n.b=n.b.map((p,i)=>p&&p.c===c&&p.t==="P"&&(i&7)===3?{t:"N",c,f:p.f,m:true,h:p.h}:p)},
  checkers(n,c){const row=c==="w"?5:2,b=n.b.slice();[1,3,4,6].forEach(f=>{const i=row*8+f;if(!b[i])b[i]={t:"N",c,f:c==="w"?-1:1,m:true,h:i,ckr:true}});n.b=b},
  thief(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="Q"?{...p,t:"T",hid:true,thf:true,wtd:true,m:true}:p)},
  wanted(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c!==c&&(p.t==="R"||p.t==="B"||p.t==="Q")?i:-1).filter(i=>i>=0));if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],hid:true,wtd:true}}},
  grudge(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c===c&&p.t!=="K"&&p.t!=="P"?i:-1).filter(i=>i>=0));if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],fan:true}}},
- otherworld(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c===c&&p.t==="P"?i:-1).filter(i=>i>=0));if(l.length){const sq=l[0];n.b=n.b.slice();n.b[sq]=null;n.sched=[...n.sched,{at:(n.n||0)+14,sq,data:{t:"Q",c,ka:["N"]}}]}},
+ otherworld(n,c){const l=shuf(n.b.map((p,i)=>p&&p.c===c&&p.t==="P"?i:-1).filter(i=>i>=0));if(l.length){const sq=l[0];n.b=n.b.slice();n.b[sq]=null;n.sched=[...n.sched,{at:(n.n||0)+14,sq,data:{t:"Q",c,ka:["N"],lk:"WIZ"}}]}},
  herald(n,c){const l=n.b.map((p,i)=>p&&p.c===c&&p.t==="R"?i:-1).filter(i=>i>=0);if(l.length){const i=l[Math.random()*l.length|0];n.b=n.b.slice();n.b[i]={...n.b[i],her:true}}},
  qgambit(n,c){const f=3,row=c==="w"?6:1,i=row*8+f,y=i+(c==="w"?-8:8),b=n.b.slice();if(b[i]&&!b[y]){b[y]={...b[i],m:true};b[i]=null}
   n.b=b.map((p,j)=>p&&p.c===c&&p.t==="P"&&((j&7)===f)?{...p,bl:true}:p)},
@@ -2349,7 +2392,7 @@ const OPEN={
  bigbishop(n,c){const l=n.b.map((p,i)=>p&&p.c===c&&p.t==="B"?i:-1).filter(i=>i>=0);if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],big:true}}},
  bigrook(n,c){const l=n.b.map((p,i)=>p&&p.c===c&&p.t==="R"?i:-1).filter(i=>i>=0);if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],big:true}}},
  golem(n,c){const b=n.b.slice();let spot=-1;for(let i=0;i<64;i++)if(b[i]&&b[i].c===c&&b[i].t==="P"){if(spot<0)spot=i;b[i]=null}
-  if(spot>=0)b[spot]={t:"Q",c,f:c==="w"?-1:1,m:true,h:spot,ka:["N"]};n.b=b},
+  if(spot>=0)b[spot]={t:"Q",c,f:c==="w"?-1:1,m:true,h:spot,ka:["N"],lk:"GOL"};n.b=b},
  merchant(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="K"?{...p,mer:true,gold:0,gc:0,m:true}:p)},
  pawnchain(n,c){n.b=n.b.map(p=>p&&p.c!==c&&p.t==="P"?{...p,chlk:true}:p)},
  ghost(n,c){n.b=n.b.map(p=>p&&p.c===c&&p.t==="P"?{...p,gh:true}:p)},
@@ -2377,6 +2420,7 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   const acq=k=>{
    if(k==="prayer")n.b=n.b.map(p=>p&&p.c===q.c&&p.t==="N"?{...p,t:"B"}:p);
    if(k==="salvation")n.b=n.b.map(p=>p&&p.c===q.c&&p.t==="Q"?{...p,an:true,ak:0}:p);
+   if(k==="brutus"){const l=shuf(n.b.map((p,i)=>p&&p.c===q.c&&p.t==="R"&&!p.big?i:-1).filter(i=>i>=0));if(l.length){n.b=n.b.slice();n.b[l[0]]={...n.b[l[0]],big:true,bru:true}}}
    if(k==="jeans")n.b=n.b.map(p=>p&&(p.t==="Q"||p.t==="R")?null:p)}; // 청바지: 양쪽 퀸·룩(천사 포함) 추방
   let got=id;
   if(id==="whitebox"){ // 하얀 상자: 아직 없는 무작위 패시브 증강(시작 전용·루나시 제외)을 대신 얻고 효과까지 적용
@@ -2454,13 +2498,13 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   else if(k==="quantum")n.eff.push({k:"quant",c:me,left:1});
   else if(k==="conveyor"){const files=[...Array(8).keys()].filter(f=>idx((p,i)=>p.c===me&&(i&7)===f).length||idx((p,i)=>p.c===you&&(i&7)===f).length);if(!files.length)return{...s,msg:"설치할 파일이 없어요"};const f=rnd(files);n.conv=[...n.conv,{file:f,dir:me==="w"?-8:8,at:s.n+2}]}
   else if(k==="dodge"){const l=shuf(idx(p=>p.c===me&&!p.bl));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{bl:true})}
-  else if(k==="convertrite"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"&&!p.fan));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{fan:true})}
+  else if(k==="convertrite"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"&&!p.fan));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{fan:true,zeal:true})}
   else if(k==="roller")n.eff.push({k,c:me,left:3});
   else if(k==="scarecrow"){const l=shuf(idx(p=>p.c===me&&p.t!=="K"));if(!l.length)return{...s,msg:"희생할 기물이 없어요"};const sq=l[0];n.b=n.b.slice();n.b[sq]=null;n.sched=[...n.sched,{at:s.n+3,sq,data:{t:"still",c:me}}]}
   else if(k==="descent"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};const em=shuf(n.b.map((q,i)=>!q&&i!==l[0]?i:-1).filter(i=>i>=0)),land=em.length?em[0]:l[0];
-   n.b=n.b.slice();const Q0=n.b[l[0]];n.b[l[0]]=null;n.sched=[...n.sched,{at:s.n+14,sq:land,data:{t:"Q",c:me,ka:Q0.ka||null}}]}
-  else if(k==="roulette"){const l=shuf(idx(p=>p.t==="Q"||p.t==="R"));if(!l.length)return{...s,msg:"대상이 없어요"};const tt=rnd(["P","N","B","R","Q"]);setP(l[0],{t:tt,ka:null,big:null,mann:null})}
-  else if(k==="metal"){const l=shuf(idx(p=>p.c===me&&(p.t==="R"||p.t==="B"||p.t==="Q")&&!p.bl));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{bl:true})}
+   n.b=n.b.slice();const Q0=n.b[l[0]];n.b[l[0]]=null;n.sched=[...n.sched,{at:s.n+14,sq:land,data:{t:"Q",c:me,ka:Q0.ka||null,lk:Q0.lk||null}}]}
+  else if(k==="roulette"){const l=shuf(idx(p=>p.t==="Q"||p.t==="R"));if(!l.length)return{...s,msg:"대상이 없어요"};const tt=rnd(["P","N","B","R","Q"]);setP(l[0],{t:tt,ka:null,lk:null,big:null,mann:null})}
+  else if(k==="metal"){const l=shuf(idx(p=>p.c===me&&(p.t==="R"||p.t==="B"||p.t==="Q")&&!p.bl));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{bl:true,met:true})}
   else if(k==="counter"){const l=shuf(idx(p=>p.c===me&&p.t==="P"&&!p.fan));if(!l.length)return{...s,msg:"폰이 없어요"};setP(l[0],{fan:true})}
   else if(k==="contract"){const pw=shuf(idx(p=>p.c===me&&p.t==="P"&&!p.ctL)),ot=shuf(idx(p=>p.c===me&&p.t!=="K"&&p.t!=="P"&&!p.ctL));if(!pw.length||!ot.length)return{...s,msg:"계약할 기물이 부족해요"};const cid=Math.random();setP(pw[0],{ctL:cid});setP(ot[0],{ctL:cid})}
   else if(k==="rampart"){const ki=idx(p=>p.c===me&&p.t==="K")[0];n.block=[...n.block];for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){if(!a&&!d)continue;const y=(ki>>3)+a,x=(ki&7)+d;if(Engine.inb(y,x)&&!n.b[y*8+x])n.block.push({sq:y*8+x,until:s.n+3})}}
@@ -2486,16 +2530,16 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   else if(k==="mann"){const l=shuf(idx(p=>(p.t==="N"||p.t==="B")&&!p.mann));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{mann:true})}
   else if(k==="bind"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"));if(!l.length)return{...s,msg:"대상이 없어요"};n.st.push({sq:l[0],until:s.n+2})}
   else if(k==="invis"){const l=shuf(idx(p=>p.c===me&&p.t==="B"&&!p.hid));if(!l.length)return{...s,msg:"비숍이 없어요"};setP(l[0],{hid:true})}
-  else if(k==="chimera"){const l=shuf(idx(p=>p.c===me&&(p.t==="Q"||p.t==="R")));if(!l.length)return{...s,msg:"메이저 피스가 없어요"};setP(l[0],{t:"Q",ka:["N"]})}
+  else if(k==="chimera"){const l=shuf(idx(p=>p.c===me&&(p.t==="Q"||p.t==="R")));if(!l.length)return{...s,msg:"메이저 피스가 없어요"};setP(l[0],{t:"Q",ka:["N"],lk:"CHI"})}
   else if(k==="parry"){const l=shuf(idx(p=>p.c===me&&!p.par));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{par:true})}
   else if(k==="trolley"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"));if(l.length<2)return{...s,msg:"대상이 부족해요"};
    const a1=1+(Math.random()*3|0),a2=1+(Math.random()*3|0),g1=l.slice(0,Math.min(a1,l.length-1)),g2=l.slice(g1.length,g1.length+a2);n.trolley={c:you,g:[g1,g2]};pass=true}
   else if(k==="illusion")n.eff.push({k,c:me,left:5});
-  else if(k==="squad"){const files=[...Array(8).keys()].filter(f=>idx((p,i)=>p.c===me&&p.t==="P"&&(i&7)===f).length);if(!files.length)return{...s,msg:"대상 폰이 없어요"};const f=rnd(files);n.b=n.b.map((p,i)=>p&&p.c===me&&p.t==="P"&&(i&7)===f?{...p,fan:true}:p)}
+  else if(k==="squad"){const files=[...Array(8).keys()].filter(f=>idx((p,i)=>p.c===me&&p.t==="P"&&(i&7)===f).length);if(!files.length)return{...s,msg:"대상 폰이 없어요"};const f=rnd(files);n.b=n.b.map((p,i)=>p&&p.c===me&&p.t==="P"&&(i&7)===f?{...p,fan:true,zeal:true}:p)}
   else if(k==="summon"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(!em.length)return{...s,msg:"빈 칸이 없어요"};
    const id=Math.random().toString(36).slice(2,8);setP(l[0],{smq:id});n.sched=[...n.sched,{at:s.n+1,sq:em[0],data:{t:"smn",c:me,id}}]}
   else if(k==="bunker"){const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(!em.length)return{...s,msg:"빈 칸이 없어요"};const c0=em[0];n.block=[...n.block];for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++){const y=(c0>>3)+a,x=(c0&7)+d;if(Engine.inb(y,x)&&!n.b[y*8+x])n.block.push({sq:y*8+x,until:s.n+3})}}
-  else if(k==="vip"){const l=shuf(idx(p=>p.t==="P"));if(!l.length)return{...s,msg:"폰이 없어요"};const sq=l[0];n.sched=[...n.sched,{at:s.n+3,sq,data:{t:"Q",c:n.b[sq].c,bl:true,vip:true}}]}
+  else if(k==="vip"){const l=shuf(idx(p=>p.t==="P"));if(!l.length)return{...s,msg:"폰이 없어요"};const sq=l[0];n.sched=[...n.sched,{at:s.n+3,sq,data:{t:"Q",c:n.b[sq].c,bl:true,lk:"VIP"}}]}
   else if(k==="lobster"){const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(!em.length)return{...s,msg:"빈 칸이 없어요"};n.sched=[...n.sched,{at:s.n+1,sq:em[0],data:{t:"L",c:me}}]}
   else if(k==="redcard"){const l=idx(p=>p.t!=="K");if(!l.length)return{...s,msg:"대상이 없어요"};let best=l[0];l.forEach(i=>{if((n.b[i].cc||0)>(n.b[best].cc||0))best=i});if(!(n.b[best].cc>0))return{...s,msg:"기물을 잡은 쪽이 없어요"};setP(best,{exz:n.nd||(s.n+12)})}
   else if(k==="trial"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{da:s.n+2})}
@@ -2508,9 +2552,9 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   else if(k==="replay"){if(!s.prev)return{...s,msg:"되돌릴 수가 없어요"};return{...s.prev,aug:{...s.prev.aug,[me]:s.prev.aug[me].map(x=>x.id===id?{...x,used:true}:x)},msg:"방금 수를 되돌렸어요",ann:null}}
   else if(k==="lastdash"){const l=shuf(idx(p=>p.c===me&&p.t==="P"&&!p.dash3));if(!l.length)return{...s,msg:"폰이 없어요"};setP(l[0],{dash3:true})}
   else if(k==="threeday"){const l=shuf(idx(p=>p.c===me&&p.t==="N"&&!p.revAt));if(!l.length)return{...s,msg:"나이트가 없어요"};setP(l[0],{t:"Q",ka:["N"],revAt:s.n+6,revT:"N",revKa:null})}
-  else if(k==="cub"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};setP(l[0],{t:"K2",big:true,upAt:s.n+7,upT:"Q",upKa:["N"]})}
+  else if(k==="cub"){const l=shuf(idx(p=>p.c===me&&p.t==="Q"));if(!l.length)return{...s,msg:"퀸이 없어요"};setP(l[0],{t:"K2",lk:"BEAR",big:true,upAt:s.n+7,upT:"Q",upKa:["N"]})}
   else if(k==="portal"){const em=shuf(n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0));if(em.length<2)return{...s,msg:"빈 칸이 부족해요"};n.portal={a:em[0],b:em[1],at:s.n+2}}
-  else if(k==="darkmagic"){const AD3=[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];const ki=idx(p=>p.c===me&&p.t==="K")[0],em=AD3.map(([a,d])=>[(ki>>3)+a,(ki&7)+d]).filter(([y,x])=>Engine.inb(y,x)&&!n.b[y*8+x]);if(!em.length)return{...s,msg:"킹 옆에 빈 칸이 없어요"};const[y,x]=rnd(em);n.b=n.b.slice();n.b[y*8+x]={t:"Q",c:me,f:me==="w"?-1:1,m:true,h:y*8+x,ka:["N"]}}
+  else if(k==="darkmagic"){const AD3=[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];const ki=idx(p=>p.c===me&&p.t==="K")[0],em=AD3.map(([a,d])=>[(ki>>3)+a,(ki&7)+d]).filter(([y,x])=>Engine.inb(y,x)&&!n.b[y*8+x]);if(!em.length)return{...s,msg:"킹 옆에 빈 칸이 없어요"};const[y,x]=rnd(em);n.b=n.b.slice();n.b[y*8+x]={t:"Q",c:me,f:me==="w"?-1:1,m:true,h:y*8+x,ka:["N"],lk:"DEM"}}
   else if(k==="collapse")n.sched=[...n.sched,{at:s.n+1,data:{t:"collapse",c:me}}];
   if(k==="zug"&&!Engine.all({...n,turn:you}).length)return{...s,msg:"상대 킹이 움직일 수 없어서 사용할 수 없어요"};
   if(pass){n.turn=you;n.n=s.n+1;n.only=null;n.lc=lcAdd(s,me);n.log=[...s.log,"…"];n.eff=n.eff.map(e=>(e.c===me||e.c==="*")?{...e,left:e.left-1}:e).filter(e=>e.left>0)}
@@ -2555,6 +2599,7 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
    if(cap&&cap.wtd)extra2=true;
    if(cap&&cap.troj){me2=null;if(!n.b[cap.h])n.b[cap.h]={t:"P",c:cap.c,f:cap.c==="w"?-1:1,m:false,h:cap.h}}
    n.b[mv.to]=me2;
+   if(mv.promo==="Q"&&A.includes("morph"))n.b[mv.to]={...n.b[mv.to],ka:["N"],lk:"DEM"};
    if(mv.promo&&A.includes("finalrank")&&mv.promo==="Q")n.b[mv.to]={...n.b[mv.to],ka:["N"]};
    if(mv.promo&&A.includes("coronate")&&mv.promo==="Q")n.b[mv.to]={...n.b[mv.to],bl:true};
    if(mv.promo&&(mv.promo==="N"||mv.promo==="B")&&A.includes("underprom"))extra2=true;
@@ -2592,7 +2637,7 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
     if(e.data&&e.data.t==="still"){if(e.sq!=null&&!n.b[e.sq])n.b[e.sq]={t:"N",c:e.data.c,f:e.data.c==="w"?-1:1,m:true,h:e.sq,bl:true,still:true};return false}
     let sq=e.sq;if(e.data&&e.data.rand){const em=n.b.map((q,i)=>!q?i:-1).filter(i=>i>=0);sq=em.length?em[Math.random()*em.length|0]:-1}
     if(sq==null||sq<0)return false;
-    const mk2=k2=>({t:e.data.t,c:e.data.c,f:e.data.c==="w"?-1:1,m:true,h:k2,ka:e.data.ka||null,bl:!!e.data.bl}),occ=n.b[sq];
+    const mk2=k2=>({t:e.data.t,c:e.data.c,f:e.data.c==="w"?-1:1,m:true,h:k2,ka:e.data.ka||null,lk:e.data.lk||null,bl:!!e.data.bl}),occ=n.b[sq];
     if(!occ)n.b[sq]=mk2(sq);
     else if(occ.c!==e.data.c&&occ.t!=="K")n.b[sq]=mk2(sq); // 상대 기물이 있으면 잡으며 소환
     else{const em=[...Array(64).keys()].filter(j=>!n.b[j]).sort((a,b2)=>Math.max(Math.abs((a>>3)-(sq>>3)),Math.abs((a&7)-(sq&7)))-Math.max(Math.abs((b2>>3)-(sq>>3)),Math.abs((b2&7)-(sq&7))));if(em.length)n.b[em[0]]=mk2(em[0])} // 아군·킹이 있으면 가장 가까운 빈칸
@@ -3055,7 +3100,7 @@ function render(){
   if(p){if(ck&&p.t==="K"&&p.c===V.turn)d.classList.add("ck");
   if(V.over&&p.t==="K"){const wn=V.over.win,e=document.createElement("i");e.className="kres "+(!wn?"d":p.c===wn?"w":"l");e.textContent=!wn?"½":p.c===wn?"♛":"✕";d.appendChild(e)}
   if(atk.includes(i))d.classList.add("atk");
-   const sp=document.createElement("span");sp.className=(p.c==="w"?"pw":"pb")+(!ai&&!net&&S.seat[p.c]===1?" o2":"");sp.innerHTML=pcSvg(p.an?"A":p.t,p.c);if(p.an)sp.classList.add("ang");if(revFx&&revFx.sq===i&&revFx.until>Date.now()){d.classList.add("rvq");d.insertAdjacentHTML("beforeend",'<i class="halo bk"></i><i class="halo fr"></i>')};d.appendChild(sp);const mk=augMarks(p,i);if(mk.html){const e=document.createElement("span");e.className="amk"+(!ai&&!net&&S.seat[p.c]===1?" rot":"");e.innerHTML=mk.html;d.appendChild(e);d.title=mk.tip}}
+   const sp=document.createElement("span");sp.className=(p.c==="w"?"pw":"pb")+(!ai&&!net&&S.seat[p.c]===1?" o2":"");const ill=illSees(V,p.c);sp.innerHTML=ill?pcSvg("Q",p.c):pieceSvg(p);if(p.an&&!ill)sp.classList.add("ang");if(revFx&&revFx.sq===i&&revFx.until>Date.now()){d.classList.add("rvq");d.insertAdjacentHTML("beforeend",'<i class="halo bk"></i><i class="halo fr"></i>')};d.appendChild(sp);const mk=augMarks(p,i);if(mk.html){const e=document.createElement("span");e.className="amk"+(!ai&&!net&&S.seat[p.c]===1?" rot":"");e.innerHTML=mk.html;d.appendChild(e);d.title=mk.tip}}
   if(V.fz&&V.fz.some(f=>f.sq===i&&f.until>V.n))d.classList.add("fzn");
   if(mode.coords){if(k>>3===7){const e=document.createElement("i");e.className="co cf";e.textContent=FILE[c];d.appendChild(e)}
    if(!(k&7)){const e=document.createElement("i");e.className="co cr";e.textContent=8-r;d.appendChild(e)}}
