@@ -260,8 +260,33 @@ u.gt{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-
 .tabs button.on{background:var(--ac);color:var(--acf)}
 .md{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
 #acc{z-index:52}#lgo,#wto{z-index:53}#ivo{z-index:55}#stg{z-index:54}#ask{z-index:70}
-#stg .pop{max-width:320px}
-#stg button{display:block;width:100%}
+/* 설정 창: 아이콘 · 이름 · 스위치 줄 */
+.icx{width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;box-shadow:none;flex:none;margin:0!important}.icx svg{width:18px;height:18px}
+#stg .pop{max-width:380px;text-align:left}.sth{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.sth h2{margin:0}
+.stl{background:var(--bg);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.str{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 14px;border-radius:0;background:transparent;color:var(--fg);box-shadow:none;text-align:left;font-weight:400}.str+.str{border-top:1px solid var(--bd)}
+button.str:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--fg) 5%,transparent)}button.str:active:not(:disabled){transform:none;box-shadow:none}.str:focus-visible{outline-offset:-3px}
+.sti{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--card2);color:var(--fg)}.sti svg{width:18px;height:18px}
+.stn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.stn b{font-size:14px}.stn small{font-size:12px;line-height:1.5}
+.ssw{flex:none;position:relative;width:42px;height:24px;border-radius:99px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--bd);transition:background .15s}
+.ssw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+[aria-checked="true"]>.ssw{background:var(--ac);box-shadow:none}[aria-checked="true"]>.ssw::after{transform:translateX(18px)}
+#volSl{margin:6px 0 2px}#volVal{min-width:30px;text-align:right;color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}.str.dim{opacity:.45}
+@media (prefers-reduced-motion:reduce){.ssw,.ssw::after{transition:none}}
+/* 친구·계정 창 */
+.ach{display:flex;align-items:center;gap:10px}.ach .tabs{flex:1;min-width:0}
+#act button{margin:0;display:flex;align-items:center;justify-content:center;gap:6px}#act svg{width:16px;height:16px;flex:none}
+.tbd{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:#fff;font-size:11px;line-height:18px;text-align:center}.tabs button.on .tbd{background:var(--acf);color:var(--ac)}
+.fad{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:4px 4px 4px 12px}.fad:focus-within{border-color:var(--gold)}.fad>svg{width:18px;height:18px;color:var(--mut);flex:none}
+#acc .fad input{flex:1;min-width:0;margin:0;padding:8px 0;border:0;background:transparent}#acc .fad input:focus-visible{outline:0}#acc .fad button{margin:0;padding:8px 16px;box-shadow:none}
+.frw{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.frw .pav,.fav{width:38px;height:38px;border-radius:10px}
+.fav{flex:none;display:grid;place-items:center;background:var(--card2);color:var(--mut);font-weight:700;font-size:15px}
+.fpa{position:relative;flex:none;display:block}.fpa::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--mut);border:2px solid var(--card)}
+.frw.on .fpa::after{background:#45c46a}.frw.on .frn small{color:#45c46a}
+.frn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.frn b,.frn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frn b{font-size:14px}.frn small{font-size:12px}
+.frb{display:flex;gap:6px;flex:none}#acc .frb button{margin:0;padding:7px 12px;font-size:12px;box-shadow:none;display:inline-flex;align-items:center;gap:5px}#acc .frb svg{width:15px;height:15px}#acc .frb .fbi{width:32px;height:32px;padding:0;justify-content:center}
+.fem{padding:18px 8px;text-align:center;color:var(--mut);font-size:13px}
+#acc .fout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 0;color:var(--warn);box-shadow:none}#acc .fout svg{width:17px;height:17px}
 #volSl{width:100%;accent-color:var(--ac)}
 #tst{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:80;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}#tst.show{opacity:1}
 #ask .rb{display:flex;gap:8px;margin-top:16px}#ask .rb button{flex:1}
@@ -340,7 +365,16 @@ u.gt{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-
 .bdg2.adb{background:var(--gold);color:#2b2926}.bdg2{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--warn);color:#fff;font-size:10px;font-weight:700}
 .stale{color:var(--gold)}
 .awt{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:12px;padding:6px 16px}.awt input[type=range]{width:100%;accent-color:var(--ac)}.awt input[type=number]{font:inherit;width:70px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg)}.awt .ag2{margin:0;cursor:default;text-align:center;font-size:11px}
-.agl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.agl label{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--bd);cursor:pointer;min-width:0}.agl input{width:18px;height:18px;accent-color:var(--ac);flex:0 0 auto}.agl label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agl label.off>span{text-decoration:line-through;color:var(--mut)}.agl .ag2{margin:0;padding:0 2px;cursor:inherit}.agl .rkt{margin:0}
+.agl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.agl label{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--bd);cursor:pointer;min-width:0}.agl input{width:18px;height:18px;accent-color:var(--ac);flex:0 0 auto}.agl label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agl label.off>span{text-decoration:line-through;color:var(--mut)}
+/* 관리자 증강 목록: 찾기·필터, 이름을 누르면 설명 */
+.agf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;border-bottom:1px solid var(--bd)}.agf input{flex:1 1 100%;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg)}
+.agfc{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.agfc>span{font-size:12px;font-weight:700;color:var(--mut);margin-right:4px}
+.agfc button{margin:0;padding:5px 10px;border-radius:99px;font-size:12px;box-shadow:none;display:inline-flex;align-items:center;gap:5px}.agfc button.on{background:var(--ac);color:var(--acf)}.agfc i{width:8px;height:8px;border-radius:50%}#agN{margin-left:auto;font-variant-numeric:tabular-nums}
+.agr{display:flex;align-items:center;min-width:0;border-bottom:1px solid var(--bd)}.agr[hidden]{display:none}.agck{align-self:stretch;display:grid;place-items:center;padding:0 2px 0 14px;cursor:pointer}
+.agn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px 10px 8px;border-radius:0;background:none;color:var(--fg);box-shadow:none;font-weight:400;text-align:left}
+.agn:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--fg) 6%,transparent)}.agn:active:not(:disabled){transform:none;box-shadow:none}.agn:focus-visible{outline-offset:-2px}
+.agn>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agn small{margin-left:auto}.agr.off .agn>span{text-decoration:line-through;color:var(--mut)}.agem{padding:28px 14px;text-align:center;color:var(--mut)}
+#amp .rkb{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:99px;color:#fff;font-size:10px;letter-spacing:.5px;vertical-align:1px}.agl .ag2{margin:0;padding:0 2px;cursor:inherit}.agl .rkt{margin:0}
 #admN{width:100%;min-height:90px;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);resize:vertical}
 /* 상점: 왼쪽 분류(말·보드) + 스킨 카드. 지금은 기본 스킨만 */
 .shpl{display:grid;place-items:center;flex:0 0 auto;width:42px;height:38px;padding:0;border-radius:10px;background:none;box-shadow:none;color:var(--mut)}.shpl svg{width:22px;height:22px}
@@ -394,7 +428,6 @@ u.gt{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-
 .qrw>small{color:var(--mut);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 .qrr{display:flex;align-items:center;gap:2px;font-weight:800;font-variant-numeric:tabular-nums;min-width:46px}.qrr svg{width:22px;height:22px}
 .qrw button{margin:0;padding:8px 12px;min-width:60px}
-.qnt{color:var(--mut);font-size:12px;line-height:1.7;padding:0 4px}
 @media(max-width:720px){.shw{grid-template-columns:minmax(0,1fr);padding-top:12px}.shs{position:static;flex-direction:row;overflow-x:auto}.shs h1{display:none}.shc{flex:0 0 auto;padding:9px 12px;font-size:14px}.shc small{display:none}.shc.on{box-shadow:inset 0 -3px 0 var(--ac)}.shg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .dc.rc-LEGEND{--c1:#fff6d6;--c2:#a8740f;--c3:#f5d36a;--gl:rgba(255,190,70,.6);
@@ -1387,13 +1420,6 @@ body.ingame .nav::after,body.ingame .nav::before{opacity:.85}
 .play,.shw>section,.adw>.adh{position:relative}
 .play::before{content:"";position:absolute;left:-6px;right:-6px;top:-11px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 30%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0,16 C10,6 26,4 40,8 C60,2 80,4 100,9 C120,3 150,2 170,8 C190,4 215,3 235,9 C255,2 285,3 305,8 C325,4 350,2 370,8 C385,5 395,8 400,14 L400,20 C380,24 360,21 340,25 C320,22 300,26 280,23 C255,27 235,22 210,25 C190,22 170,27 150,23 C125,26 100,21 80,25 C60,22 40,26 20,22 C10,24 4,22 0,20Z%22 fill=%22%23f6fbff%22/%3E%3Cpath d=%22M0,16 C10,6 26,4 40,8 C60,2 80,4 100,9 C120,3 150,2 170,8 C190,4 215,3 235,9 C255,2 285,3 305,8 C325,4 350,2 370,8 C385,5 395,8 400,14%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M27,22 L30,29 L33,22Z%22 fill=%22%23dff0ff%22 opacity=%22.9%22/%3E%3Cpath d=%22M89,22 L92,27 L95,22Z%22 fill=%22%23dff0ff%22 opacity=%22.9%22/%3E%3Cpath d=%22M147,22 L150,30 L153,22Z%22 fill=%22%23dff0ff%22 opacity=%22.9%22/%3E%3Cpath d=%22M211,22 L214,28 L217,22Z%22 fill=%22%23dff0ff%22 opacity=%22.9%22/%3E%3Cpath d=%22M279,22 L282,29 L285,22Z%22 fill=%22%23dff0ff%22 opacity=%22.9%22/%3E%3Cpath d=%22M347,22 L350,27 L353,22Z%22 fill=%22%23dff0ff%22 opacity=%22.9%22/%3E%3C/svg%3E") center top/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 .play::after{content:"";position:absolute;right:-14px;top:-22px;width:58px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 44%22%3E%3Cpath d=%22M30,22 C24,14 14,8 4,10 C8,13 6,16 9,18 C6,20 9,23 7,26 C16,28 24,27 30,22Z%22 fill=%22%231f7a46%22 stroke=%22%230f4a2a%22 stroke-width=%221%22/%3E%3Cpath d=%22M30,22 C36,12 46,6 56,9 C52,12 54,15 51,17 C54,20 50,22 52,26 C44,28 36,28 30,22Z%22 fill=%22%2326904f%22 stroke=%22%230f4a2a%22 stroke-width=%221%22/%3E%3Cpath d=%22M30,22 C20,20 12,16 5,11 M30,22 C40,18 48,13 55,10%22 stroke=%22%230f4a2a%22 stroke-width=%22.8%22 fill=%22none%22/%3E%3Ccircle cx=%2227%22 cy=%2226%22 r=%225%22 fill=%22%23d63a48%22/%3E%3Ccircle cx=%2234%22 cy=%2227%22 r=%225%22 fill=%22%23e04452%22/%3E%3Ccircle cx=%2230.5%22 cy=%2232%22 r=%225%22 fill=%22%23c92f3e%22/%3E%3Ccircle cx=%2225.5%22 cy=%2224.5%22 r=%221.4%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Ccircle cx=%2232.5%22 cy=%2225.5%22 r=%221.4%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Ccircle cx=%2229%22 cy=%2230.5%22 r=%221.4%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(12deg);pointer-events:none}
-.xmh{display:flex;align-items:center;gap:10px;font-family:"Cinzel",serif;font-size:20px;letter-spacing:1px;color:var(--fg)}
-.xmh b{background:linear-gradient(90deg,#ff6a74,#ffd25a,#7dff9a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .xmh b{background-image:linear-gradient(90deg,#c8202e,#b8860b,#1f7a46)}}
-:root[data-theme="light"] .xmh b{background-image:linear-gradient(90deg,#c8202e,#b8860b,#1f7a46)}
-.xmh small{font-family:var(--f-body);font-size:13px;letter-spacing:0;color:var(--mut)}
-.xmh::before{content:"";width:30px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 44%22%3E%3Cpath d=%22M30,22 C24,14 14,8 4,10 C8,13 6,16 9,18 C6,20 9,23 7,26 C16,28 24,27 30,22Z%22 fill=%22%231f7a46%22 stroke=%22%230f4a2a%22 stroke-width=%221%22/%3E%3Cpath d=%22M30,22 C36,12 46,6 56,9 C52,12 54,15 51,17 C54,20 50,22 52,26 C44,28 36,28 30,22Z%22 fill=%22%2326904f%22 stroke=%22%230f4a2a%22 stroke-width=%221%22/%3E%3Cpath d=%22M30,22 C20,20 12,16 5,11 M30,22 C40,18 48,13 55,10%22 stroke=%22%230f4a2a%22 stroke-width=%22.8%22 fill=%22none%22/%3E%3Ccircle cx=%2227%22 cy=%2226%22 r=%225%22 fill=%22%23d63a48%22/%3E%3Ccircle cx=%2234%22 cy=%2227%22 r=%225%22 fill=%22%23e04452%22/%3E%3Ccircle cx=%2230.5%22 cy=%2232%22 r=%225%22 fill=%22%23c92f3e%22/%3E%3Ccircle cx=%2225.5%22 cy=%2224.5%22 r=%221.4%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Ccircle cx=%2232.5%22 cy=%2225.5%22 r=%221.4%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Ccircle cx=%2229%22 cy=%2230.5%22 r=%221.4%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3C/svg%3E") center/contain no-repeat;flex:none}
-@media(max-width:899px){.xmh{font-size:17px}}
 @media (prefers-reduced-motion:reduce){#xmsn{display:none}.nav::before{animation:none}}
 </style>
 
@@ -1416,7 +1442,6 @@ body.ingame .nav::after,body.ingame .nav::before{opacity:.85}
 <div class="ov on" id="mn">
  <div class="lobby">
   <section class="hero">
-   <div class="xmh" aria-label="메리 크리스마스"><b>Merry Christmas</b><small>즐거운 겨울 체스 되세요</small></div>
    <div id="ntc" class="ntc" style="display:none"></div>
    <div class="pme" id="pme"><button class="pmb" id="pmeB" aria-label="내 프로필 보기·편집"></button><b id="pmeN"></b><span class="pmr" id="pmeR"></span></div>
    <div id="pv" aria-hidden="true"></div>
@@ -1428,16 +1453,13 @@ body.ingame .nav::after,body.ingame .nav::before{opacity:.85}
 </div>
 
 <div class="ov" id="pmo"><div class="pop"><h3>승급할 기물</h3><div id="pm"></div></div></div>
-<div class="ov" id="stg"><div class="pop">
- <h2>설정</h2>
- <div class="lb">효과음</div>
- <button id="sndTgl" class="g"></button>
- <div class="lb">볼륨 <span id="volVal">20</span></div>
- <input type="range" id="volSl" min="0" max="100" value="20">
- <div class="lb">체크 알림</div>
- <button id="ckTgl" class="g"></button>
- <div class="md" style="margin-top:4px">꺼도 체크된 킹은 빨갛게 표시되고, 킹이 잡히는 쪽으로는 움직일 수 없어요.</div>
- <button id="stgClose" class="g" style="margin-top:18px">닫기</button>
+<div class="ov" id="stg"><div class="pop" role="dialog" aria-labelledby="stgH">
+ <div class="sth"><h2 id="stgH">설정</h2><button id="stgClose" class="g icx" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="stl">
+  <button id="sndTgl" class="str" role="switch" aria-checked="true"><span class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="stn"><b>효과음</b></span><i class="ssw"></i></button>
+  <div class="str" id="stVol"><span class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></span><label class="stn" for="volSl"><b>볼륨</b><input type="range" id="volSl" min="0" max="100" value="20"></label><span id="volVal">20</span></div>
+  <button id="ckTgl" class="str" role="switch" aria-checked="true"><span class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="stn"><b>체크 알림</b><small>꺼도 체크된 킹은 빨갛게 표시되고, 킹이 잡히는 쪽으로는 움직일 수 없어요.</small></span><i class="ssw"></i></button>
+ </div>
 </div></div>
 <div class="ov" id="ana"><div class="pop anp" role="dialog" aria-label="게임 분석"><button class="g xb" id="anX" aria-label="닫기">✕</button><h3>게임 분석</h3>
  <div class="ana" id="anA"></div>
@@ -1447,7 +1469,7 @@ body.ingame .nav::after,body.ingame .nav::before{opacity:.85}
 <div class="ov" id="rso"><div class="pop"><button class="g rx" id="rc" aria-label="닫고 보드 보기">✕</button><div class="rh"><h2 id="rt"></h2><div id="rw"></div><div class="rco" id="rco"></div></div><div class="rpl" id="rpl"></div><div class="rrk" id="rrk" style="display:none"></div><div class="rb"><button id="rn">새 게임</button><button id="rag">다시 찾기</button><button class="g" id="ran">게임 분석</button><button class="g" id="rm">로비로</button></div></div></div>
 <div class="ov" id="dro"><div class="pop"><div id="drt" style="font-weight:700;margin-bottom:6px"></div><div id="drb"></div></div></div>
 <div class="ov" id="lgo"><div class="pop wd" id="lgb"></div></div>
-<div class="ov" id="acc"><div class="pop wd"><button class="g xb" id="acx">✕</button><div class="tabs" id="act" style="margin-right:44px"></div><div id="acp" style="margin-top:12px"></div></div></div>
+<div class="ov" id="acc"><div class="pop wd"><div class="ach"><div class="tabs" id="act"></div><button class="g icx" id="acx" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="acp" style="margin-top:14px"></div></div></div>
 <div class="ov" id="ivo"><div class="pop" id="ivb"></div></div>
 <div class="ov" id="wto"><div class="pop" id="wtb"></div></div>
 <div class="ov" id="wdo" style="background:rgba(0,0,0,.35);z-index:25;pointer-events:none"><div class="pop" id="wdoP" style="max-width:300px;font-weight:700">상대가 증강을 고르는 중이에요</div></div>
@@ -1893,7 +1915,8 @@ const AMK={
  pawnish:["기초 교습","#4aa3ff",'<circle cx="12" cy="7" r="3.6"/><path d="M8.5 12h7l2 8h-11z"/>',"원래 움직임에 더해 폰처럼도 움직일 수 있어요."],
  frz:["광란","#ff5a3d",'<path d="M12 2c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-5 2-7 1 2 2 3 3 3 0-3 0-5 1-7z"/>',"이번 턴에 기물을 잡을 때마다 한 번 더 움직여요."],
  lo:["충신","#a46cf0",'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',"어디에 있든 차례를 써서 킹 주변 빈칸으로 옮겨 갈 수 있어요."],
- ch:["사슬·콤비","#c0c6d0",'<path d="M9 7a5 5 0 000 10h2v-2.4H9a2.6 2.6 0 010-5.2h2V7zM15 7h-2v2.4h2a2.6 2.6 0 010 5.2h-2V17h2a5 5 0 000-10zM8 11h8v2H8z"/>',"짝이 된 기물과 2칸보다 멀어질 수 없어요."],
+ cb:["환상의 콤비","#c77dff",'<path d="M3 6.5h12V4l5 3.5-5 3.5V8.5H3zM21 15.5H9V13l-5 3.5 5 3.5v-2.5h12z"/>',"짝이 된 기물 둘 중 하나가 움직이면, 움직인 뒤 둘의 자리가 서로 바뀌어요."],
+ ch:["사슬","#c0c6d0",'<path d="M9 7a5 5 0 000 10h2v-2.4H9a2.6 2.6 0 010-5.2h2V7zM15 7h-2v2.4h2a2.6 2.6 0 010 5.2h-2V17h2a5 5 0 000-10zM8 11h8v2H8z"/>',"짝이 된 기물과 2칸보다 멀어질 수 없어요."],
  hg:["빈 찬합","#c98a4a",'<path d="M3 11h18a9 7 0 01-18 0z"/><path d="M8 3c-1 2 1 3 0 5M12 2c-1 2 1 3 0 5M16 3c-1 2 1 3 0 5" fill="none" stroke="#fff" stroke-width="1.6"/>',"남은 수 안에 자기 킹 옆으로 가지 못하면 사라져요."],
  st:["말뚝","#c79a6a",'<path d="M12 2l4 7H8zM10.5 9h3v13h-3z"/>',"잠깐 동안 움직일 수 없어요."],
  fz:["빙결","#6fc3ff",'<path d="M11 2h2v20h-2zM2 11h20v2H2zM4.2 5.6l1.4-1.4 14.2 14.2-1.4 1.4zM18.4 4.2l1.4 1.4L5.6 19.8l-1.4-1.4z"/>',"얼어서 움직이지도, 잡히지도 않아요."]};
@@ -1901,19 +1924,21 @@ const amSub=(k,v)=>k==="zb"?v+"수 뒤 승진":"남은 "+Math.ceil(v/2)+"턴"; /
 function augMarks(p,i){if(!S||!S.aug)return{html:"",tip:""};const n=S.n||0,L=[];
  if(p.bl)L.push(["bl"]);if(p.po)L.push(["po"]);if(p.cm)L.push(["cm"]);if(p.nt)L.push(["nt"]);if(p.zb)L.push(["zb",p.zb]);
  if(p.da>n)L.push(["da",p.da-n]);if(p.cu>n)L.push([p.cu>9999?"ia":"cu",p.cu>9999?0:p.cu-n]);if(p.ia)L.push(["ia"]);if(p.pw)L.push(["pw"]);if(p.pawnish)L.push(["pawnish"]);
- if(p.frz)L.push(["frz"]);if(p.lo)L.push(["lo"]);if(p.ch)L.push(["ch"]);
+ if(p.frz)L.push(["frz"]);if(p.lo)L.push(["lo"]);if(p.ch)L.push(["ch"]);if(p.cb&&S.b.some((q,k)=>q&&q.cb===p.cb&&k!==i))L.push(["cb"]);
  (S.hgr||[]).forEach(x=>{if(x.sq===i&&x.until>n)L.push(["hg",x.until-n])});(S.st||[]).forEach(x=>{if(x.sq===i&&x.until>n)L.push(["st",x.until-n])});
  (S.fz||[]).forEach(x=>{if(x.sq===i&&x.until>n)L.push(["fz",x.until-n])});
  if(!L.length)return{html:"",tip:""};
  const chip=([k,v])=>{const m=AMK[k];return`<i class="am" style="--a:${m[1]}"><svg viewBox="0 0 24 24">${m[2]}</svg>${k==="zb"&&v?`<b>${v}</b>`:""}</i>`};
  return{html:(L.length>3?L.slice(0,2).map(chip).join("")+`<i class="am more">+${L.length-2}</i>`:L.map(chip).join("")),tip:L.map(([k,v])=>AMK[k][0]+(v?` (${amSub(k,v)})`:"")).join(" · "),L}}
-// 아이콘을 누르면 그 기물에 걸린 효과 설명 (다른 곳을 누르거나 설명을 누르면 닫힘)
-const amTip=(()=>{let box=null;const hide=()=>{if(box)box.classList.remove("on")};
+// 누른 곳 옆에 뜨는 작은 설명 창 (다른 곳을 누르거나 설명을 누르면 닫힘)
+const popAt=(()=>{let box=null;const hide=()=>{if(box)box.classList.remove("on")};
  addEventListener("pointerdown",e=>{if(box&&!box.contains(e.target))hide()},true);addEventListener("scroll",hide,true);addEventListener("resize",hide);
- return(el,p,L)=>{if(!box){box=document.body.appendChild(Object.assign(document.createElement("div"),{id:"amp"}));box.onclick=hide}
-  box.innerHTML=`<div class="agph">${p.c==="w"?"백":"흑"} ${PNM[p.t]||(p.t==="K"?"킹":"기물")} · 걸린 효과</div>`+L.map(([k,v])=>{const m=AMK[k];return`<div class="agpr"><span class="agpi" style="color:${m[1]}"><svg viewBox="0 0 24 24" fill="currentColor">${m[2]}</svg></span><div><b>${m[0]}</b>${v?` <small>${amSub(k,v)}</small>`:""}<p>${m[3]}</p></div></div>`}).join("");
+ return(el,html)=>{if(!box){box=document.body.appendChild(Object.assign(document.createElement("div"),{id:"amp"}));box.onclick=hide}
+  box.innerHTML=html;
   const r=el.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
   box.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";box.style.top=y+"px";box.classList.add("on")}})();
+// 아이콘을 누르면 그 기물에 걸린 효과 설명
+const amTip=(el,p,L)=>popAt(el,`<div class="agph">${p.c==="w"?"백":"흑"} ${PNM[p.t]||(p.t==="K"?"킹":"기물")} · 걸린 효과</div>`+L.map(([k,v])=>{const m=AMK[k];return`<div class="agpr"><span class="agpi" style="color:${m[1]}"><svg viewBox="0 0 24 24" fill="currentColor">${m[2]}</svg></span><div><b>${m[0]}</b>${v?` <small>${amSub(k,v)}</small>`:""}<p>${m[3]}</p></div></div>`}).join(""));
 
 /* ============ 1) CONFIG ============ */
 const CONFIG_CLOCK_MS=10*60*1000; // 표준·증강 체스 한 사람당 제한 시간 (실제 체스처럼 10분, 차례일 때만 줄어듦)
@@ -2550,7 +2575,8 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   else if(k==="promoexp"){const l=shuf(idx(p=>p.c===me&&p.t!=="P"&&p.t!=="Q"&&!p.still));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{pw:true});n.eff.push({k,c:me,left:1})}
   else if(k==="potion"){const l=shuf(idx(()=>true));if(!l.length)return{...s,msg:"대상이 없어요"};const f=rnd(["bl","po","da"]);setP(l[0],f==="da"?{da:s.n+2}:{[f]:true})}
   else if(k==="loyal"){const l=shuf(idx(p=>p.c===me&&p.t!=="K"));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{lo:true})}
-  else if(k==="chain"||k==="combo"){const who=k==="chain"?you:me,l=shuf(idx(p=>p.c===who&&p.t!=="K"));if(l.length<2)return{...s,msg:"대상이 부족해요"};const id2=Math.random();setP(l[0],{ch:id2});setP(l[1],{ch:id2})}
+  else if(k==="chain"){const l=shuf(idx(p=>p.c===you&&p.t!=="K")),dd=(a,b2)=>Math.max(Math.abs((a>>3)-(b2>>3)),Math.abs((a&7)-(b2&7))),i=l.find(a=>l.some(b2=>b2!==a&&dd(a,b2)<=2));if(i==null)return{...s,msg:"대상이 부족해요"};const id2=Math.random();setP(i,{ch:id2});setP(l.find(b2=>b2!==i&&dd(i,b2)<=2),{ch:id2})} // 사슬: 서로 2칸 안에 있는 상대 기물 둘
+  else if(k==="combo"){const l=shuf(idx(p=>p.c===me&&p.t!=="K"));if(l.length<2)return{...s,msg:"대상이 부족해요"};const id2=Math.random();setP(l[0],{cb:id2});setP(l[1],{cb:id2})} // 환상의 콤비: 아군 둘을 연결 (자리 바꾸기는 applyMove)
   else if(k==="hunger"){const l=shuf(idx(p=>p.c===you&&p.t!=="K"));if(!l.length)return{...s,msg:"대상이 없어요"};n.hgr=[...(s.hgr||[]),{sq:l[0],until:s.n+6,c:you}]}
   else if(k==="inertia"){const l=shuf(idx(p=>p.c===you&&(p.t==="R"||p.t==="B"||p.t==="Q")));if(!l.length)return{...s,msg:"대상이 없어요"};setP(l[0],{ia:true})} // 관성: 이제 한 칸 이동 금지(두 칸 이상만)
   else if(k==="greek"){const l=shuf(idx(p=>p.c===me&&p.t==="B"));if(!l.length)return{...s,msg:"비숍이 없어요"};n.b=n.b.slice();n.b[l[0]]=null;const ki=idx(p=>p.c===you&&p.t==="K")[0];
@@ -2650,7 +2676,7 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
   const me=s.turn,you=opp(me),p=s.b[mv.from],tgt=s.b[mv.to],A=s.aug[me].map(a=>a.id),A2=s.aug[you].map(a=>a.id),K=s.n;
   const chd=(a,b2)=>Math.max(Math.abs((a>>3)-(b2>>3)),Math.abs((a&7)-(b2&7)));
   const encG=!!(tgt&&!mv.ep&&s.aug[tgt.c].some(a=>a.id==="encourage")&&(()=>{const ki=s.b.findIndex(x=>x&&x.t==="K"&&x.c===tgt.c);return ki>=0&&chd(ki,mv.to)<=1})());
-  let extra=false,only=null,extra2=false; // extra2: 기물 효과로 한 번 더 움직임
+  let extra=false,only=null,extra2=false,cbSw=false; // extra2: 기물 효과로 한 번 더 움직임 · cbSw: 환상의 콤비로 자리를 바꿈
   const slip=!mv.sw&&!mv.buy&&!!((tgt&&tgt.c!==me)||mv.ep||mv.epx!=null||mv.ckj!=null)&&s.eff.some(e=>e.k==="oops"&&e.c===me)&&Math.random()<.5; // 실수: 잡으려던 기물이 대신 잡힘
   let t,cap=null;const blocked=slip||!!(tgt&&!mv.ep&&!mv.buy&&(tgt.bl||encG));
   const prevSnap={...s,prev:null};
@@ -2706,12 +2732,17 @@ const AUGC={...STD,id:"augment",name:"✦ 증강 체스",
    if(p.desp){if(p.desp===1){n.b[mv.to]&&(n.b[mv.to]={...n.b[mv.to],desp:2});only=mv.to;extra2=true}else n.b[mv.to]=null}
    if(mv.dash3m&&n.b[mv.to]&&(mv.to>>3)!==(p.f<0?0:7))n.b[mv.to]=null;
    if(n.portal&&(n.portal.at==null||K>=n.portal.at)&&(mv.to===n.portal.a||mv.to===n.portal.b)&&n.b[mv.to]){const dest=mv.to===n.portal.a?n.portal.b:n.portal.a;if(!n.b[dest]){n.b[dest]={...n.b[mv.to],m:true,h:dest};n.b[mv.to]=null}}
+   // 환상의 콤비: 연결된 기물이 움직이면, 움직인 뒤 짝과 자리를 바꿈 (짝이 제자리에 있을 때만. 짝과 직접 맞바꾸는 수는 제외). 바뀌어 끝 줄에 간 폰은 퀸으로 승진
+   if(p.cb&&!mv.buy){const j0=s.b.findIndex((q,k)=>q&&q.cb===p.cb&&k!==mv.from);
+    if(j0>=0&&j0!==mv.to&&n.b[j0]&&n.b[j0].cb===p.cb){const a=n.b[mv.to]&&n.b[mv.to].cb===p.cb?mv.to:n.b.findIndex((q,k)=>q&&q.cb===p.cb&&k!==j0);
+     if(a>=0){const x=n.b[a];n.b[a]={...n.b[j0],m:true};n.b[j0]={...x,m:true};if(only===a)only=j0;n.ep=null;cbSw=true;
+      [a,j0].forEach(k=>{const q=n.b[k];if(q.t==="P"&&(k>>3)===(q.f<0?0:7))n.b[k]={...q,t:"Q",pr:true}})}}}
   }
   if(!blocked){const q=n.b[mv.to]; // 무빙: 나이트가 잡지 않고 5번 연속
    if(q&&q.c===me&&look(q)==="N"){const nm=cap?0:(p.nm||0)+1,ok=nm>=5&&A.includes("moving");n.b[mv.to]={...q,nm:ok?0:nm,bl:q.bl||ok}}
    if(p.t==="R"&&!p.her&&!mv.sw&&!mv.warp&&s.eff.some(e=>e.k==="roller"&&e.c===me)){const dr=(mv.to>>3)-(mv.from>>3),dc=(mv.to&7)-(mv.from&7); // 롤러: 룩이 지나간 길에 고속도로
     if(!dr||!dc){const st=Math.sign(dr)*8+Math.sign(dc),R=new Set(s.road||[]);for(let j=mv.from;;j+=st){R.add(j);if(j===mv.to)break}n.road=[...R]}}}
-  n.lc=lcAdd(s,me);n.log=[...s.log,(mv.buy?"K$":p.t==="P"?(cap?FILE[mv.from&7]+"x":""):p.t+(cap?"x":""))+(blocked?"⊘":"")+sqName(mv.to)+(mv.promo?"="+mv.promo:"")];
+  n.lc=lcAdd(s,me);n.log=[...s.log,(mv.buy?"K$":p.t==="P"?(cap?FILE[mv.from&7]+"x":""):p.t+(cap?"x":""))+(blocked?"⊘":"")+sqName(mv.to)+(mv.promo?"="+mv.promo:"")+(cbSw?"⇄":"")];
   if(cap&&cap.t==="K"){n.over={win:me,why:"킹 포획"};n.msg="킹 포획!";n.turn=you;return n}
   n.b=n.b.map(q=>q&&q.c===me&&q.zb?(q.zb>1?{...q,zb:q.zb-1}:{...q,zb:0,t:q.t==="P"?"Q":q.t}):q);
   // 회귀/삼일천하/아기곰/빙의: 예약된 시점이 되면 원래 형태로 되돌리거나 성장
@@ -3348,7 +3379,7 @@ function startGame(){if(sO>=3){$("opo").classList.remove("on");return Online.mat
  if(sO===2){if(!sF)return toast("함께할 친구를 고르세요");$("opo").classList.remove("on");return Online.invite(sF,sM)}
  $("opo").classList.remove("on");mode=MODES.find(m=>m.id===sM);ai=sO===1;level=sL;$("mn").classList.remove("on");newGame()}
 $("opGo").onclick=startGame;
-function updateSndBtn(){$("sndTgl").textContent=soundOn?"🔊 소리 켜짐 (끄기)":"🔇 소리 꺼짐 (켜기)";$("ckTgl").textContent=checkPop?"⚠ 체크 알림 켜짐 (끄기)":"체크 알림 꺼짐 (켜기)"}
+function updateSndBtn(){$("sndTgl").setAttribute("aria-checked",!!soundOn);$("ckTgl").setAttribute("aria-checked",!!checkPop);$("stVol").classList.toggle("dim",!soundOn)}
 $("gear").onclick=()=>{updateSndBtn();$("volSl").value=volume;$("volVal").textContent=volume;$("stg").classList.add("on")};
 $("stgClose").onclick=()=>$("stg").classList.remove("on");
 $("ckTgl").onclick=()=>{checkPop=!checkPop;try{localStorage.setItem("chessCheckPop",checkPop?"1":"0")}catch(e){}updateSndBtn()};
@@ -3525,9 +3556,13 @@ const Online=(()=>{
 
  /* --- 전적 · 친구 · 계정 패널 --- */
  function openAcc(t){tab=t;view=null;ov("acc",true);panel();if(t==="friends")loadFi()}
+ // 친구·계정 창 아이콘 (선 그림)
+ const FIC=Object.fromEntries(Object.entries({st:'<path d="M5 20v-6M12 20V4M19 20v-10"/>',ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  vs:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/>',add:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>',rm:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M16 11h6"/>',out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/>'})
+  .map(([k,d])=>[k,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`]));
  function panel(){if(!me||!prof)return ov("acc",false);
   const tb=$("act");tb.innerHTML="";
-  [["stats","📊 전적"],["friends","👫 친구"+(reqs.length?` (${reqs.length})`:"")],["me","⚙ 계정"]].forEach(([k,n])=>{const b=document.createElement("button");b.textContent=n;if(k===tab)b.className="on";
+  [["stats","전적",FIC.st],["friends","친구",FIC.ppl],["me","계정",FIC.me]].forEach(([k,n,ic])=>{const b=document.createElement("button");b.innerHTML=ic+n+(k==="friends"&&reqs.length?`<i class="tbd">${reqs.length}</i>`:"");if(k===tab)b.className="on";
    b.onclick=()=>{tab=k;view=null;panel();if(k==="friends")loadFi()};tb.appendChild(b)});
   const p=$("acp");if(tab==="stats")statsUI(p,me.uid,prof);else if(tab==="friends")view?statsUI(p,view,fi[view]||{},true):friendsUI(p);else meUI(p);
  }
@@ -3560,18 +3595,20 @@ const Online=(()=>{
  // 친구 접속 상태: online!==false이고 lastSeen이 60초 안이면 🟢. dot은 아직 모르면 빈 문자열
  // 친구 문서를 실시간 구독(fwatch)해서 바뀌면 메뉴 친구 줄과 친구 탭의 점만 바로 바꿈
  const dot=u=>fi[u]?(fi[u].online!==false&&Date.now()-ms(fi[u].lastSeen)<60000?"🟢":"⚪"):"";
- function dots(){document.querySelectorAll("[data-dot]").forEach(e=>e.textContent=dot(e.dataset.dot)||"⚪");if($("mn").classList.contains("on")&&sO===2)menu()}
+ function dots(){document.querySelectorAll("[data-dot]").forEach(e=>{const o=dot(e.dataset.dot)==="🟢",t=e.querySelector(".frn small");e.classList.toggle("on",o);if(t)t.textContent=o?"접속 중":"오프라인"});if($("mn").classList.contains("on")&&sO===2)menu()}
  function fwatch(){const ids=new Set(friends.map(f=>f.uid));Object.keys(fsub).forEach(u=>{if(!ids.has(u)){fsub[u]();delete fsub[u]}});
   ids.forEach(u=>{if(!fsub[u])fsub[u]=db.doc("users/"+u).onSnapshot(d=>{if(d.exists){fi[u]=d.data();dots()}},()=>{})})}
  async function loadFi(){await Promise.all(friends.map(f=>db.doc("users/"+f.uid).get().then(d=>{if(d.exists)fi[f.uid]=d.data()}).catch(()=>{})));
   try{const q=await db.collection("friendRequests").where("from","==",me.uid).get();fi._out=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}
   if(tab==="friends"&&!view)refresh()}
  function friendsUI(p){
-  const L=(txt,btns)=>`<div class="li"><span>${txt}</span>${btns}</div>`,B=(a,i,n,g)=>`<button class="${g?"g":""}" data-a="${a}" data-i="${esc(i)}">${n}</button>`;
-  let h=`<div style="display:flex;gap:4px;align-items:center"><input id="fA" placeholder="친구 닉네임으로 신청" maxlength="12"><button id="fAB" style="margin:0;flex:0 0 auto">신청</button></div><div class="er" id="fR"></div>`;
-  if(reqs.length)h+=`<div class="lb">받은 친구 신청</div>`+reqs.map(r=>L(esc(r.fromName),B("ok",r.id,"수락")+B("no",r.id,"거절",1))).join("");
-  h+=`<div class="lb">친구 ${friends.length}명</div>`+(friends.map(f=>L(`<i data-dot="${esc(f.uid)}" style="font-style:normal">${dot(f.uid)||"⚪"}</i> ${esc((fi[f.uid]||f).name)}`,B("vs",f.uid,"⚔ 대전")+B("st",f.uid,"📊",1)+B("rm",f.uid,"✕",1))).join("")||`<div style="font-size:12px;opacity:.7">닉네임으로 친구를 신청해 보세요</div>`);
-  if(fi._out&&fi._out.length)h+=`<div class="lb">보낸 신청</div>`+fi._out.map(r=>L(esc(r.toName)+" <small>(대기 중)</small>",B("cx",r.id,"취소",1))).join("");
+  const B=(a,i,n,c,lb)=>`<button class="${c||""}" data-a="${a}" data-i="${esc(i)}"${lb?` aria-label="${lb}" title="${lb}"`:""}>${n}</button>`,
+   R=(av,nm,sub,btns,u,on)=>`<div class="frw${on?" on":""}"${u?` data-dot="${esc(u)}"`:""}>${av}<span class="frn"><b>${nm}</b>${sub?`<small>${sub}</small>`:""}</span><span class="frb">${btns}</span></div>`,
+   ini=n=>`<span class="fav" aria-hidden="true">${esc([...String(n||"?")][0])}</span>`;
+  let h=`<div class="fad">${FIC.add}<input id="fA" placeholder="친구 닉네임" aria-label="친구 닉네임" maxlength="12" autocomplete="off"><button id="fAB">신청</button></div><div class="er" id="fR"></div>`;
+  if(reqs.length)h+=`<div class="lb">받은 친구 신청</div>`+reqs.map(r=>R(ini(r.fromName),esc(r.fromName),"",B("ok",r.id,"수락")+B("no",r.id,"거절","g"))).join("");
+  h+=`<div class="lb">친구 ${friends.length}명</div>`+(friends.map(f=>{const d=fi[f.uid]||f,o=dot(f.uid)==="🟢";return R(`<span class="fpa">${avHtml(d.av)}</span>`,esc(d.name),o?"접속 중":"오프라인",B("vs",f.uid,FIC.vs+"대전")+B("st",f.uid,FIC.st,"g fbi","전적 보기")+B("rm",f.uid,FIC.rm,"g fbi","친구 삭제"),f.uid,o)}).join("")||`<div class="fem">닉네임으로 친구를 신청해 보세요</div>`);
+  if(fi._out&&fi._out.length)h+=`<div class="lb">보낸 신청</div>`+fi._out.map(r=>R(ini(r.toName),esc(r.toName),"대기 중",B("cx",r.id,"취소","g"))).join("");
   p.innerHTML=h;
   $("fAB").onclick=()=>addFriend($("fA").value.trim()).then(m=>{toast(m);loadFi()}).catch(e=>$("fR").textContent=typeof e==="string"?e:errMsg(e));
   $("fA").onkeydown=e=>{if(e.key==="Enter")$("fAB").onclick()};
@@ -3583,8 +3620,8 @@ const Online=(()=>{
    else if(a==="vs"){ov("acc",false);sO=2;sF=i;$("bmn").onclick()}});
  }
  function meUI(p){
-  p.innerHTML=`<div class="li"><span>닉네임 <b>${esc(prof.name)}</b></span><button class="g" id="mN">변경</button></div>
-  <div class="li"><span>${esc(me.email||"")}</span></div><button class="g" id="mO" style="margin-top:10px">로그아웃</button>`;
+  p.innerHTML=`<div class="frw">${avHtml(myAv())}<span class="frn"><b>${esc(prof.name)}</b>${me.email?`<small>${esc(me.email)}</small>`:""}</span><span class="frb"><button class="g" id="mN">닉네임 변경</button></span></div>
+  <button class="g fout" id="mO">${FIC.out}로그아웃</button>`;
   $("mN").onclick=()=>nameUI(false);$("mO").onclick=logout;
  }
  async function addFriend(n){
@@ -3791,8 +3828,7 @@ const Online=(()=>{
    +(lg?"":`<div class="qsc qlg"><span>로그인하면 퀘스트와 출석체크로 코인을 모을 수 있어요.</span><button id="qsL">로그인</button></div>`)
    +`<section class="qsc"><h2>출석체크<small>7일을 채우면 처음부터 다시</small></h2><div class="qat">${C.att.map((c,i)=>`<i class="${i<st?"on":!done&&i===st?"now":""}"><span>${i+1}일</span>${coin("bg",false)}<b>${c}</b></i>`).join("")}</div>`
    +`<button id="qsA" style="width:100%;margin:12px 0 0"${done?" disabled":""}>${!lg?"로그인하고 출석하기":done?"오늘은 출석했어요 · 내일 또 와요":`출석하기 · ${C.att[st]} 코인`}</button></section>`
-   +[["d","일일 퀘스트","매일 밤 12시에 바뀌어요"],["w","주간 퀘스트","매주 월요일에 바뀌어요"]].map(([k,n,t])=>`<section class="qsc"><h2>${n}<small>${t}</small></h2>${QT.list(q,k).map(x=>row(k,x)).join("")}</section>`).join("")
-   +`<div class="qnt">게임 코인: 이기면 ${C.res.w} · 비기면 ${C.res.d} · 지면 ${C.res.l} (하루 ${C.cap}까지 · 오늘 ${q.gc}/${C.cap})<br>AI 대결과 온라인 게임만 세요. 서로 ${C.min/2}수도 안 두고 지거나 비긴 판은 빼요.</div>`;
+   +[["d","일일 퀘스트","매일 밤 12시에 바뀌어요"],["w","주간 퀘스트","매주 월요일에 바뀌어요"]].map(([k,n,t])=>`<section class="qsc"><h2>${n}<small>${t}</small></h2>${QT.list(q,k).map(x=>row(k,x)).join("")}</section>`).join("");
   const login=()=>ON?loginUI():toast("로그인을 쓸 수 없어요"),go=(b,f)=>{b.disabled=true;wallet(f).then(c=>toast(`${c} 코인을 받았어요`)).catch(e=>{toast(typeof e==="string"?e:errMsg(e));qDraw()})};
   if($("qsL"))$("qsL").onclick=login;
   $("qsA").onclick=()=>lg?go($("qsA"),q=>{const c=QT.attend(q);if(!c)throw"오늘은 이미 출석했어요";return c}):login();
@@ -3841,7 +3877,7 @@ const Online=(()=>{
 
  /* --- 관리자 탭: ADMIN_EMAILS에 있는 (이메일 인증된) 계정만 열림. 실제 데이터 보호는 Firestore 규칙이 해요 --- */
  const RA={COMMON:"C",RARE:"R",EPIC:"E",LEGEND:"L",LUNACY:"LU"},TIERS=Object.keys(RA),CL={COMMON:"#7d828c",RARE:"#2f7fd8",EPIC:"#9440c8",LEGEND:"#f0c544",LUNACY:"#e0457f"};
- let admUids=[],adTab="dash",adU=null,adG=[],adR=null,adE=null,adQ="",adC=null,ntcT="";
+ let admUids=[],adTab="dash",adU=null,adG=[],adR=null,adE=null,adQ="",adC=null,ntcT="",adF={q:"",r:"",t:"",s:""};
  const isOwner=()=>!!(me&&me.emailVerified&&ADMIN_EMAILS.some(x=>x.toLowerCase()===(me.email||"").toLowerCase()));
  // 최고 관리자(ADMIN_EMAILS) + 최고 관리자가 지정한 관리자(config/admins.uids)
  const isAdmin=()=>isOwner()||!!(me&&admUids.includes(me.uid));
@@ -3908,7 +3944,7 @@ const Online=(()=>{
  // 보기 전용: 검색창만 남기고 관리자 탭 안의 버튼·입력을 모두 막음
  const RO_MSG="보기 전용이에요. 설정 변경은 최고 관리자만 할 수 있어요.";
  const roOK=()=>isOwner()||(toast(RO_MSG),false);
- function roLock(el){if(isOwner()||!el)return;el.querySelectorAll("button,input,textarea,select").forEach(x=>{if(x.id!=="admQ"){x.disabled=true;x.title=RO_MSG}})}
+ function roLock(el){if(isOwner()||!el)return;el.querySelectorAll("button,input,textarea,select").forEach(x=>{if(x.id!=="admQ"&&!x.hasAttribute("data-ro")){x.disabled=true;x.title=RO_MSG}})}
  function adminsUI(B,er){const L=admUids.map(id=>(adU||[]).find(u=>u.uid===id)||{uid:id,name:"(알 수 없는 계정)"}),own=isOwner();
   B.innerHTML=er+`<div class="panel ad"><div class="ph"><span>최고 관리자</span><span>${ADMIN_EMAILS.length}명</span></div><div style="padding:4px 14px 10px">${ADMIN_EMAILS.map(e=>`<div class="li"><span>${esc(e)}${me&&(me.email||"").toLowerCase()===e.toLowerCase()?" <small>(나)</small>":""}</span><small>코드에서 지정</small></div>`).join("")}</div></div>
   <div class="panel ad"><div class="ph"><span>지정한 관리자</span><span>${L.length}명</span></div><div style="padding:4px 14px 10px">${L.length?L.map(u=>`<div class="li"><span><i class="dot${u.lastSeen&&onl(u)?" on":""}"></i>${esc(u.name)}${u.uid===(me&&me.uid)?" <small>(나)</small>":""}</span>${own?`<span style="display:flex;gap:6px"><button class="g" data-sk="${esc(u.uid)}">스킨 주기${(u.skins||[]).length?` (${u.skins.length})`:""}</button><button class="g" data-ad="${esc(u.uid)}">해제</button></span>`:""}</div>`).join(""):'<div class="empty">아직 없어요</div>'}</div>
@@ -3925,16 +3961,24 @@ const Online=(()=>{
   $("admGa").onclick=()=>B.querySelectorAll("[data-g]").forEach(e=>{e.checked=true;sel.add(e.dataset.g);cnt()});
   $("admGx").onclick=()=>admDraw();
   $("admGs").onclick=async()=>{const sk=[...sel];if(!roOK())return;try{await db.doc("users/"+uid).update({skins:sk});u.skins=sk;toast(`${u.name}님의 스킨을 저장했어요`);admDraw()}catch(e){toast(errMsg(e))}}}
- function augUI(B){if(!adC)adC={w:{...AUGW},off:new Set(AUG_OFF)};const ids=Object.keys(AUGS),cnt=t=>ids.filter(k=>AUGS[k].r===t&&!AUGS[k].o&&!adC.off.has(k)).length;
+ function augUI(B){if(!adC)adC={w:{...AUGW},off:new Set(AUG_OFF)};const ids=Object.keys(AUGS),cnt=t=>ids.filter(k=>AUGS[k].r===t&&!AUGS[k].o&&!adC.off.has(k)).length,
+   agT=a=>a.o?"OPENING":a.p?"PASSIVE":"ACTIVE",agR=a=>RA[a.r]?a.r:"COMMON",AGF=[["r","등급",["",...TIERS]],["t","종류",["","OPENING","PASSIVE","ACTIVE"]],["s","상태",["","on","off"]]],AGL={"":"전체",on:"켜짐",off:"꺼짐"};
   B.innerHTML=`<div class="adr"><div class="panel"><div class="ph"><span>등급 가중치</span></div><div style="padding:8px 0">${TIERS.map(t=>`<div class="awt"><span class="ag2 rk-${t}"><i class="rkt">${RA[t]}</i>${t}</span><input type="range" min="0" max="5" step="0.01" value="${adC.w[t]}" data-w="${t}" aria-label="${t} 가중치"><input type="number" min="0" max="5" step="0.01" value="${adC.w[t]}" data-n="${t}" aria-label="${t} 가중치 값"></div>`).join("")}<div style="padding:6px 16px 10px"><small>가중치 × 그 등급에서 켜진 증강 수로 등급을 먼저 뽑아요</small></div></div></div>
   <div class="panel"><div class="ph"><span>중간 증강 선택 때 등급이 나올 확률</span></div><div id="admP" style="padding:14px 16px"></div></div></div>
-  <div class="panel"><div class="ph"><span>증강 목록 · 끄면 뽑기에서 빠져요</span><span id="admC"></span></div><div class="agl">${ids.map(k=>{const a=AUGS[k],r=RA[a.r]?a.r:"COMMON";return`<label${adC.off.has(k)?' class="off"':""} title="${esc(a.d)}"><input type="checkbox" data-k="${k}"${adC.off.has(k)?"":" checked"}><i class="ag2 rk-${r}"><i class="rkt">${RA[r]}</i></i><span>${esc(a.n)}</span><small style="margin-left:auto">${a.o?"OPENING":a.p?"PASSIVE":"ACTIVE"}</small></label>`}).join("")}</div></div>
+  <div class="panel"><div class="ph"><span>증강 목록 · 끄면 뽑기에서 빠져요</span><span id="admC"></span></div><div class="agf"><input type="search" id="agQ" data-ro placeholder="이름이나 설명으로 찾기" aria-label="증강 찾기" value="${esc(adF.q)}">${AGF.map(([g,n,o])=>`<div class="agfc" role="group" aria-label="${n}"><span>${n}</span>${o.map(v=>`<button type="button" data-ro class="g${adF[g]===v?" on":""}" data-fg="${g}" data-fv="${v}" aria-pressed="${adF[g]===v}">${g==="r"&&v?`<i style="background:${CL[v]}"></i>`:""}${AGL[v]||v}</button>`).join("")}</div>`).join("")}<small id="agN"></small></div>
+  <div class="agl">${ids.map(k=>{const a=AUGS[k],r=agR(a);return`<div class="agr${adC.off.has(k)?" off":""}" data-id="${k}"><label class="agck"><input type="checkbox" data-k="${k}"${adC.off.has(k)?"":" checked"} aria-label="${esc(a.n)} 켜기"></label><button type="button" class="agn" data-ro><i class="ag2 rk-${r}"><i class="rkt">${RA[r]}</i></i><span>${esc(a.n)}</span><small>${agT(a)}</small></button></div>`}).join("")}</div><div class="agem" id="agE" hidden>찾는 증강이 없어요</div></div>
   <div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap"><small style="margin-right:auto">저장하면 새로 시작하는 판부터 모든 사람에게 적용돼요</small><button class="g" id="admDf">기본값으로</button><button id="admSv">저장</button></div>`;
   const pv=()=>{const ws=TIERS.map(t=>adC.w[t]*cnt(t)),tot=ws.reduce((a,b)=>a+b,0)||1;
    $("admP").innerHTML=`<div style="display:flex;height:24px;border-radius:6px;overflow:hidden;background:var(--card2)">${TIERS.map((t,i)=>`<span style="flex:${ws[i]} 0 0;background:${CL[t]}"></span>`).join("")}</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:14px">${TIERS.map((t,i)=>`<span>${t} <b style="font-family:var(--f-mono);font-weight:500">${(ws[i]/tot*100).toFixed(1)}%</b> <small>(${cnt(t)}장)</small></span>`).join("")}</div>`;
    $("admC").textContent=`${ids.length-adC.off.size}/${ids.length}개 켜짐`};
   B.querySelectorAll("[data-w],[data-n]").forEach(e=>e.oninput=()=>{const t=e.dataset.w||e.dataset.n,v=Math.max(0,Math.min(5,+e.value||0));adC.w[t]=v;B.querySelector(`[data-${e.dataset.w?"n":"w"}="${t}"]`).value=v;pv()});
-  B.querySelectorAll("[data-k]").forEach(e=>e.onchange=()=>{adC.off[e.checked?"delete":"add"](e.dataset.k);e.parentNode.classList.toggle("off",!e.checked);pv()});
+  B.querySelectorAll("[data-k]").forEach(e=>e.onchange=()=>{adC.off[e.checked?"delete":"add"](e.dataset.k);e.closest(".agr").classList.toggle("off",!e.checked);pv()});
+  // 필터: 줄을 숨기기만 해서 켜고 끈 상태는 그대로 (켜고 끌 때는 다시 거르지 않음: 누른 줄이 바로 사라지지 않게)
+  const fl=()=>{const q=adF.q.toLowerCase().replace(/\s/g,"");let n=0;B.querySelectorAll(".agr").forEach(e=>{const k=e.dataset.id,a=AUGS[k],ok=(!adF.r||agR(a)===adF.r)&&(!adF.t||agT(a)===adF.t)&&(!adF.s||(adF.s==="off")===adC.off.has(k))&&(!q||(a.n+(a.d||"")).toLowerCase().replace(/\s/g,"").includes(q));e.hidden=!ok;if(ok)n++});$("agN").textContent=n+"개";$("agE").hidden=n>0};
+  $("agQ").oninput=e=>{adF.q=e.target.value;fl()};
+  B.querySelectorAll("[data-fg]").forEach(b=>b.onclick=()=>{const g=b.dataset.fg;adF[g]=b.dataset.fv;B.querySelectorAll(`[data-fg="${g}"]`).forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});fl()});
+  B.querySelectorAll(".agn").forEach(b=>b.onclick=()=>{const a=AUGS[b.parentNode.dataset.id],r=agR(a);popAt(b,`<div class="agph"><span class="rkb" style="background:${CL[r]}${r==="LEGEND"?";color:#3a2400":""}">${r}</span>${agT(a)}</div><b>${esc(a.n)}</b><p>${esc(a.d||"")}</p>`)});
+  fl();
   $("admDf").onclick=()=>{adC={w:{...AUGW0},off:new Set()};augUI(B)};
   $("admSv").onclick=async()=>{if(!roOK())return;const on=ids.filter(k=>!adC.off.has(k)),op=on.filter(k=>AUGS[k].o).length;
    if(op<3||on.length-op<3)return toast("시작용·중간용 증강을 각각 3개 이상 켜 두어야 해요");
