@@ -42,7 +42,7 @@ body.ingame .nav>*:not(#gear):not(.sp){display:none!important}
 .nlink{background:none;box-shadow:none;color:var(--mut);padding:8px 10px;font-weight:500}
 .nlink:hover{color:var(--fg)}.nlink:active:not(:disabled){box-shadow:none}
 .sp{flex:1}
-#acb{display:flex;gap:6px;align-items:center;min-width:0}
+#acb{display:flex;gap:6px;align-items:center;flex:none}#acb svg{width:16px;height:16px;vertical-align:-3px}#abS span{margin-left:5px}
 #acb button{padding:7px 11px;font-size:13px;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
 #gear{width:36px;height:36px;padding:0;font-size:18px;background:var(--card2);color:var(--fg);box-shadow:none;flex:0 0 auto}
 .bdn{display:inline-block;min-width:16px;padding:0 4px;margin-left:4px;border-radius:8px;background:var(--warn);color:#fff;font-size:11px}
@@ -377,11 +377,11 @@ button.str:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--f
 #amp .rkb{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:99px;color:#fff;font-size:10px;letter-spacing:.5px;vertical-align:1px}.agl .ag2{margin:0;padding:0 2px;cursor:inherit}.agl .rkt{margin:0}
 #admN{width:100%;min-height:90px;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);resize:vertical}
 /* 상점: 왼쪽 분류(말·보드) + 스킨 카드. 지금은 기본 스킨만 */
-.shpl{display:grid;place-items:center;flex:0 0 auto;width:42px;height:38px;padding:0;border-radius:10px;background:none;box-shadow:none;color:var(--mut)}.shpl svg{width:22px;height:22px}
+.shpl{display:grid;place-items:center;flex:0 1 auto;width:42px;height:38px;padding:0;border-radius:10px;background:none;box-shadow:none;color:var(--mut)}.shpl svg{width:22px;height:22px}
 .shpl:hover{color:var(--fg)}.shpl:active:not(:disabled){box-shadow:none}
 .shpl.on{background:var(--card);color:var(--fg);box-shadow:inset 0 0 0 1px var(--bd)}
-.shpl{position:relative}.shpl.dot::after{content:"";position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 2px var(--nav)}
-@media(max-width:420px){.nav{gap:6px}.shpl{width:34px}} /* 폰: 퀘스트 버튼이 늘어서 계정 버튼 자리를 확보 */
+.shpl{position:relative}.shpl.rdy::after{content:"";position:absolute;top:5px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 2px var(--nav)}
+@media(max-width:560px){.nav{gap:4px}#abS span{display:none}} /* 폰: 닉네임은 메인 화면에 있으니 계정 버튼은 아이콘만 */
 #shp,#qst{z-index:41;top:calc(var(--navh) + env(safe-area-inset-top,0px));background:var(--bg);overflow:auto;padding:0}#shp.on,#qst.on{display:block}
 .shw{max-width:1180px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px}
 .shs{display:flex;flex-direction:column;gap:8px;position:sticky;top:20px;align-self:start}
@@ -3498,7 +3498,7 @@ const Online=(()=>{
   if(!ON)b.innerHTML=`<button class="g" id="abL">🔒 로그인</button>`;
   else if(!me)b.innerHTML=`<button id="abL">로그인</button>`;
   else if(!prof)b.innerHTML=`<button class="g" id="abN">닉네임 정하기</button>`;
-  else b.innerHTML=`<button class="g" id="abS">👤 ${esc(prof.name)}</button><button class="g" id="abF">친구${reqs.length?`<span class="bdn">${reqs.length}</span>`:""}</button>`;
+  else b.innerHTML=`<button class="g" id="abS" aria-label="내 계정 ${esc(prof.name)}">${FIC.me}<span>${esc(prof.name)}</span></button><button class="g" id="abF">친구${reqs.length?`<span class="bdn">${reqs.length}</span>`:""}</button>`;
   const on=(i,f)=>{const e=$(i);if(e)e.onclick=f};
   on("abL",()=>ON?loginUI():toast("관리자가 Firebase 설정을 마치면 로그인할 수 있어요"));on("abN",()=>nameUI(true));on("abS",()=>openAcc("stats"));on("abF",()=>openAcc("friends"));
   if($("mn").classList.contains("on"))menu();
@@ -3820,7 +3820,7 @@ const Online=(()=>{
  function coinEnd(){const el=$("rco"),r=gid?coinRes[gid]:undefined;if(!el)return;
   el.innerHTML=!gid?"":!(me&&prof)?"<small>로그인하면 게임마다 코인을 받아요</small>":r===undefined?"":r===null?"<small>몇 수 안 두고 끝난 판이라 코인은 없어요</small>":r?`${coin("bg",false)}+${r} 코인`:`<small>오늘 받을 수 있는 게임 코인(${CONFIG_COIN.cap})을 다 받았어요</small>`}
  // 퀘스트 버튼의 빨간 점: 출석하거나 받을 보상이 있을 때
- function qDot(){const b=$("navQst");if(b)b.classList.toggle("dot",!!(me&&prof)&&QT.ready(QT.roll(prof.q,now()))>0)}
+ function qDot(){const b=$("navQst");if(b)b.classList.toggle("rdy",!!(me&&prof)&&QT.ready(QT.roll(prof.q,now()))>0)}
  // 퀘스트 화면: 출석체크(7일) · 일일 · 주간. 로그인하지 않았으면 보기만
  function qDraw(){const B=$("qsB"),lg=!!(me&&prof),q=QT.roll(lg?prof.q:null,now()),C=CONFIG_COIN,st=QT.stamp(q),done=q.at===q.day,cz=c=>`<span class="qrr">${coin("bg",false)}${c}</span>`;
   const row=(k,x)=>`<div class="qrw"><div class="qn"><b>${x.n}</b><div class="qbar"><i style="width:${x.cur/x.goal*100}%"></i></div></div><small>${x.cur}/${x.goal}</small>${cz(x.r)}<button${x.ok&&lg?` data-q="${k}:${x.id}"`:' class="g" disabled'}>${x.got?"완료":"받기"}</button></div>`;
